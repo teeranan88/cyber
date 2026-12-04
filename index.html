@@ -3,219 +3,275 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AEGIS CYBER | รู้ทันภัยคุกคามทางไซเบอร์และการหลอกลวงทางการเงิน</title>
-
-  <!-- โหลดฟอนต์ Prompt และ Inter จาก Google Fonts เพื่อให้อ่านภาษาไทยและอังกฤษได้คมชัด -->
+  <title>AEGIS CYBER | ภัยคุกคามทางไซเบอร์และการหลอกลวงทางการเงิน</title>
+  <!-- โหลด Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- โหลดฟอนต์ภาษาไทย Prompt และ Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Prompt:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- โหลด Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Prompt', 'Inter', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
   <style>
-    /* ตั้งค่าพื้นหลัง Tech Grid โทนสว่างสบายตา ตัดกับสีน้ำเงิน-ทอง */
+    /* ตั้งค่าฟอนต์หลักและการเปลี่ยนขนาดตัวอักษรแบบนุ่มนวล */
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      transition: font-size 0.2s ease;
+    }
+
+    /* บังคับให้คลาส hidden ซ่อนองค์ประกอบเสมอ ไม่ถูกคลาส flex หรือ grid ทับซ้อน */
+    .hidden {
+      display: none !important;
+    }
+
     body {
       font-family: 'Prompt', 'Inter', sans-serif;
       background-color: #f4f7fc;
-      background-image:
-        radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.07), transparent 34%),
-        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.09), transparent 32%),
-        linear-gradient(rgba(15, 37, 87, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(15, 37, 87, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
       color: #1e293b;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.06), transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.08), transparent 30%),
+        linear-gradient(rgba(15, 37, 87, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 37, 87, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      transition: background-color 0.3s ease, color 0.3s ease;
       overflow-x: hidden;
     }
 
-    /* การสลับหน้าพร้อมแอนิเมชันลื่นไหล */
-    .page-section {
-      display: none;
-    }
-    .page-section.active {
-      display: block;
-      animation: pageFadeIn 0.35s ease-out forwards;
-    }
-    @keyframes pageFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* แถบข้อความแจ้งเตือนภัยวิ่งอัตโนมัติ (Marquee) */
-    @keyframes marqueeScroll {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
+    /* แอนิเมชันแถบข่าวเตือนภัยเลื่อนอัตโนมัติ */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
     }
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marqueeScroll 28s linear infinite;
+      animation: marquee 30s linear infinite;
     }
     .animate-marquee:hover {
       animation-play-state: paused;
     }
 
-    /* การ์ดกระจกสไตล์ไฮเทค น้ำเงิน-ทอง */
+    /* เอฟเฟกต์การ์ดลอยเมื่อเลื่อนเมาส์ */
     .cyber-card {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid #dbeafe;
-      box-shadow: 0 4px 24px rgba(10, 25, 49, 0.05);
-      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
     }
     .cyber-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 14px 34px rgba(22, 58, 112, 0.12);
-    }
-    .cyber-card-gold {
-      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 14px 32px rgba(10, 25, 49, 0.12);
     }
 
-    /* สไตล์ตัวเลือกแบบทดสอบ */
-    .quiz-choice {
-      transition: all 0.2s ease;
+    /* แอนิเมชันเมื่อสลับหน้า */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .quiz-choice.selected {
-      border-color: #163a70;
-      background-color: #eff6ff;
-      color: #0a1931;
-      font-weight: 600;
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+    .page-animate {
+      animation: fadeSlideIn 0.35s ease-out;
     }
-    .quiz-choice.correct {
-      border-color: #10b981;
-      background-color: #ecfdf5;
-      color: #065f46;
-      font-weight: 600;
+
+    /* ================= โหมดมืด (Dark Mode) โทนน้ำเงินลึก-ทอง ================= */
+    body.dark-mode {
+      background-color: #050c1a;
+      color: #e2e8f0;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(59, 130, 246, 0.14), transparent 35%),
+        radial-gradient(circle at 88% 18%, rgba(234, 179, 8, 0.1), transparent 32%),
+        linear-gradient(rgba(96, 165, 250, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 165, 250, 0.04) 1px, transparent 1px);
     }
-    .quiz-choice.wrong {
-      border-color: #f43f5e;
-      background-color: #fff1f2;
-      color: #9f1239;
+
+    body.dark-mode .cyber-card,
+    body.dark-mode .modal-panel,
+    body.dark-mode .surface-box {
+      background-color: #0c1930 !important;
+      border-color: rgba(96, 165, 250, 0.25) !important;
+      color: #e2e8f0 !important;
+    }
+
+    body.dark-mode .surface-soft {
+      background-color: #102342 !important;
+      border-color: rgba(96, 165, 250, 0.22) !important;
+      color: #e2e8f0 !important;
+    }
+
+    body.dark-mode .text-ink {
+      color: #f8fafc !important;
+    }
+
+    body.dark-mode .text-muted {
+      color: #cbd5e1 !important;
+    }
+
+    body.dark-mode .text-subtle {
+      color: #94a3b8 !important;
+    }
+
+    body.dark-mode .quiz-option {
+      background-color: #102342 !important;
+      border-color: rgba(96, 165, 250, 0.25) !important;
+      color: #e2e8f0 !important;
+    }
+    body.dark-mode .quiz-option:hover:not(:disabled) {
+      border-color: #facc15 !important;
+      background-color: #163059 !important;
+    }
+    body.dark-mode .quiz-option.selected-option {
+      background-color: #1b3b6f !important;
+      border-color: #facc15 !important;
+      color: #fef08a !important;
+    }
+    body.dark-mode .quiz-option.correct-option {
+      background-color: rgba(16, 185, 129, 0.2) !important;
+      border-color: #34d399 !important;
+      color: #a7f3d0 !important;
+    }
+    body.dark-mode .quiz-option.wrong-option {
+      background-color: rgba(244, 63, 94, 0.2) !important;
+      border-color: #fb7185 !important;
+      color: #fecdd3 !important;
+    }
+
+    body.dark-mode .search-input {
+      background-color: #071226 !important;
+      color: #f8fafc !important;
+      border-color: rgba(96, 165, 250, 0.35) !important;
+    }
+
+    body.dark-mode .dark-divider {
+      border-color: rgba(96, 165, 250, 0.22) !important;
+    }
+
+    body.dark-mode .ref-link {
+      color: #93c5fd !important;
+    }
+    body.dark-mode .ref-link:hover {
+      color: #fde047 !important;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased">
+<body class="min-h-screen flex flex-col">
 
-  <!-- ==================== แถบนำทางด้านบน (Floating Glass Navbar) ==================== -->
-  <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
-    <nav class="max-w-7xl mx-auto rounded-2xl bg-[#071226]/95 backdrop-blur-md border border-amber-400/30 shadow-[0_8px_30px_rgba(7,18,38,0.25)] px-4 sm:px-5 py-3">
+  <!-- ==================== แถบเมนูนำทางด้านบน (Floating Glass Navbar) ==================== -->
+  <header class="sticky top-0 z-50 px-3 sm:px-5 pt-3">
+    <nav class="max-w-7xl mx-auto rounded-2xl bg-[#07142b]/95 backdrop-blur-md border border-amber-400/35 shadow-xl px-4 py-3 text-white">
       <div class="flex items-center justify-between gap-3">
-        <!-- โลโก้ AEGIS CYBER (SVG หกเหลี่ยมวงจรสีน้ำเงิน-ทอง) -->
-        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+        <!-- โลโก้ AEGIS CYBER -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer shrink-0">
           <svg viewBox="0 0 56 56" class="w-10 h-10 shrink-0 transition-transform duration-300 group-hover:scale-105" aria-label="โลโก้ Aegis Cyber">
             <defs>
-              <linearGradient id="logoBlueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="navBlue" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#0a1931" />
                 <stop offset="55%" stop-color="#163a70" />
                 <stop offset="100%" stop-color="#1e40af" />
               </linearGradient>
-              <linearGradient id="logoGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <linearGradient id="navGold" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#fde047" />
                 <stop offset="50%" stop-color="#eab308" />
                 <stop offset="100%" stop-color="#b45309" />
               </linearGradient>
             </defs>
-            <polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" fill="url(#logoBlueGrad)" stroke="url(#logoGoldGrad)" stroke-width="2.5" />
+            <polygon points="28,3 50,15.5 50,40.5 28,53 6,40.5 6,15.5" fill="url(#navBlue)" stroke="url(#navGold)" stroke-width="2.5" />
             <polygon points="28,10 43,18.5 43,37.5 28,46 13,37.5 13,18.5" fill="none" stroke="#60a5fa" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="3 2" />
-            <path d="M28 15 L37 36 H32.5 L30.5 31 H25.5 L23.5 36 H19 L28 15 Z" fill="url(#logoGoldGrad)" />
+            <path d="M28 15 L37 36 H32.5 L30.5 31 H25.5 L23.5 36 H19 L28 15 Z" fill="url(#navGold)" />
             <polygon points="28,21.5 26.5,27 29.5,27" fill="#0a1931" />
             <circle cx="28" cy="3" r="2.2" fill="#fde047" />
             <circle cx="50" cy="40.5" r="2.2" fill="#fde047" />
             <circle cx="6" cy="40.5" r="2.2" fill="#fde047" />
           </svg>
           <div>
-            <div class="text-base sm:text-lg font-extrabold tracking-wide text-white leading-none">
-              AEGIS <span class="text-amber-400">CYBER</span>
+            <div class="font-extrabold text-sm sm:text-base tracking-wide leading-none text-white">
+              AEGIS <span class="text-amber-300">CYBER</span>
             </div>
-            <div class="text-[11px] text-blue-200/80 mt-0.5">DBT467 · รู้ทันภัยไซเบอร์</div>
+            <div class="text-[10px] sm:text-[11px] text-blue-200/85 mt-0.5">DBT467 · Digital Security</div>
           </div>
         </button>
 
-        <!-- เมนูสำหรับหน้าจอ Desktop (ครบ 7 หน้าบังคับ) -->
-        <div class="hidden lg:flex items-center gap-1" id="desktop-nav">
-          <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">หน้าแรก</button>
-          <button type="button" data-page="law" onclick="navigateTo('law')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">กฎหมายดิจิทัล</button>
-          <button type="button" data-page="ethics" onclick="navigateTo('ethics')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">จริยธรรมดิจิทัล</button>
-          <button type="button" data-page="security" onclick="navigateTo('security')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">ความปลอดภัย</button>
-          <button type="button" data-page="casestudy" onclick="navigateTo('casestudy')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">กรณีศึกษา</button>
-          <button type="button" data-page="quiz" onclick="navigateTo('quiz')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">แบบทดสอบ</button>
-          <button type="button" data-page="references" onclick="navigateTo('references')" class="nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold transition-all cursor-pointer">อ้างอิงและผู้จัดทำ</button>
+        <!-- เมนูหลัก 7 หน้า (Desktop) -->
+        <div class="hidden xl:flex items-center gap-1">
+          <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">1. หน้าแรก</button>
+          <button type="button" data-page="law" onclick="navigateTo('law')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">2. กฎหมาย</button>
+          <button type="button" data-page="ethics" onclick="navigateTo('ethics')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">3. จริยธรรม</button>
+          <button type="button" data-page="security" onclick="navigateTo('security')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">4. ความปลอดภัย</button>
+          <button type="button" data-page="casestudy" onclick="navigateTo('casestudy')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">5. กรณีศึกษา</button>
+          <button type="button" data-page="quiz" onclick="navigateTo('quiz')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">6. แบบทดสอบ</button>
+          <button type="button" data-page="references" onclick="navigateTo('references')" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer">7. อ้างอิง/ผู้จัดทำ</button>
         </div>
 
-        <!-- ปุ่มเปิดเมนูบนมือถือ -->
-        <button type="button" id="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="เปิดหรือปิดเมนู" class="lg:hidden p-2.5 rounded-xl bg-white/10 text-amber-300 hover:bg-white/20 transition-colors cursor-pointer">
-          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <!-- แถบเครื่องมือ: ค้นหา / ขยายตัวหนังสือ / โหมดมืด-สว่าง / เมนูมือถือ -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- ปุ่มค้นหา -->
+          <button type="button" onclick="openSearchModal()" title="ค้นหาเนื้อหาในเว็บไซต์" aria-label="ค้นหาเนื้อหา" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-white/10 hover:bg-amber-400/20 border border-white/15 hover:border-amber-300/60 text-blue-100 hover:text-amber-200 transition-all flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold">ค้นหา</span>
+          </button>
+
+          <!-- ปุ่มขยายตัวหนังสือ -->
+          <button type="button" id="font-toggle-btn" onclick="cycleFontSize()" title="ปรับขนาดตัวอักษร" aria-label="ปรับขนาดตัวอักษร" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-amber-400/20 border border-white/15 hover:border-amber-300/60 text-amber-200 font-bold text-xs transition-all cursor-pointer">
+            ก+
+          </button>
+
+          <!-- ปุ่มสลับโหมดมืด/สว่าง -->
+          <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" title="สลับโหมดมืด / โหมดสว่าง" aria-label="สลับโหมดมืดและสว่าง" class="p-2 rounded-xl bg-white/10 hover:bg-amber-400/20 border border-white/15 hover:border-amber-300/60 text-amber-300 transition-all cursor-pointer">
+            <!-- ไอคอนพระจันทร์ (แสดงตอนโหมดสว่าง) -->
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+            </svg>
+            <!-- ไอคอนพระอาทิตย์ (แสดงตอนโหมดมืด) -->
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+            </svg>
+          </button>
+
+          <!-- ปุ่มเปิดเมนูบนมือถือ/แท็บเล็ต -->
+          <button type="button" onclick="toggleMobileMenu()" aria-label="เปิดเมนูนำทาง" class="xl:hidden p-2 rounded-xl bg-amber-400/20 border border-amber-300/50 text-amber-200 hover:bg-amber-400/30 transition-all cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <!-- เมนูสำหรับมือถือ (Dropdown) -->
-      <div id="mobile-nav" class="hidden lg:hidden mt-3 pt-3 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-        <button type="button" data-page="home" onclick="navigateTo('home')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">1. หน้าแรก (Home)</button>
-        <button type="button" data-page="law" onclick="navigateTo('law')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">2. กฎหมายดิจิทัล (Digital Law)</button>
-        <button type="button" data-page="ethics" onclick="navigateTo('ethics')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">3. จริยธรรมดิจิทัล (Digital Ethics)</button>
-        <button type="button" data-page="security" onclick="navigateTo('security')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">4. ความปลอดภัย (Digital Security)</button>
-        <button type="button" data-page="casestudy" onclick="navigateTo('casestudy')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">5. กรณีศึกษา (Case Study)</button>
-        <button type="button" data-page="quiz" onclick="navigateTo('quiz')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer">6. แบบทดสอบ (Quiz)</button>
-        <button type="button" data-page="references" onclick="navigateTo('references')" class="mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all cursor-pointer sm:col-span-2">7. แหล่งอ้างอิงและผู้จัดทำ (References &amp; Credits)</button>
+      <!-- เมนูสำหรับหน้าจอมือถือ/แท็บเล็ต -->
+      <div id="mobile-nav" class="hidden xl:!hidden mt-3 pt-3 border-t border-white/15 grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button type="button" data-page="home" onclick="navigateTo('home')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">1. หน้าแรก</button>
+        <button type="button" data-page="law" onclick="navigateTo('law')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">2. กฎหมายดิจิทัล</button>
+        <button type="button" data-page="ethics" onclick="navigateTo('ethics')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">3. จริยธรรมดิจิทัล</button>
+        <button type="button" data-page="security" onclick="navigateTo('security')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">4. ความปลอดภัย</button>
+        <button type="button" data-page="casestudy" onclick="navigateTo('casestudy')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">5. กรณีศึกษา</button>
+        <button type="button" data-page="quiz" onclick="navigateTo('quiz')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer">6. แบบทดสอบ</button>
+        <button type="button" data-page="references" onclick="navigateTo('references')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer col-span-2 sm:col-span-2">7. แหล่งอ้างอิงและผู้จัดทำ</button>
       </div>
     </nav>
   </header>
 
-  <!-- ==================== พื้นที่เนื้อหาหลักทั้ง 7 หน้า ==================== -->
+  <!-- ==================== พื้นที่เนื้อหาหลัก 7 หน้าบังคับ ==================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7">
 
-    <!-- =================================================================== -->
-    <!-- หน้า 1: หน้าแรก (Home) -->
-    <!-- =================================================================== -->
-    <section id="page-home" class="page-section active space-y-8">
-      <!-- แถบสัญญาณเตือนภัยไซเบอร์วิ่งอัตโนมัติ -->
+    <!-- ==================== หน้า 1: หน้าแรก (Home) ==================== -->
+    <section id="page-home" class="page-section space-y-8 page-animate">
+      <!-- แถบสัญญาณเตือนภัยไซเบอร์ -->
       <div class="rounded-2xl bg-[#0a1931] border border-amber-400/35 px-4 py-2.5 flex items-center gap-3 shadow-md overflow-hidden">
         <span class="shrink-0 inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#0a1931] bg-gradient-to-r from-amber-300 to-amber-500 px-3 py-1 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
           LIVE ALERT
         </span>
         <div class="overflow-hidden flex-1">
-          <div class="animate-marquee text-xs sm:text-sm text-blue-100 font-medium">
+          <div class="animate-marquee text-xs md:text-sm text-blue-100 font-medium">
             <span class="mx-7">⚡ เฝ้าระวัง SMS ปลอมอ้างกรมสรรพากรและการไฟฟ้า แนบลิงก์หลอกดูดเงิน</span>
             <span class="mx-7">🛡️ เปิด 2FA ทุกบัญชีธนาคารและโซเชียลมีเดีย ป้องกันการสวมรอย</span>
             <span class="mx-7">📞 ถูกหลอกโอนเงิน รีบโทรสายด่วนศูนย์ AOC 1441 อายัดบัญชีได้ทันทีตลอด 24 ชม.</span>
             <span class="mx-7">⚡ เฝ้าระวัง SMS ปลอมอ้างกรมสรรพากรและการไฟฟ้า แนบลิงก์หลอกดูดเงิน</span>
             <span class="mx-7">🛡️ เปิด 2FA ทุกบัญชีธนาคารและโซเชียลมีเดีย ป้องกันการสวมรอย</span>
-            <span class="mx-7">📞 ถูกหลอกโอนเงิน รีบโทรสายด่วนศูนย์ AOC 1441 อายัดบัญชีได้ทันทีตลอด 24 ชม.</span>
           </div>
         </div>
       </div>
 
-      <!-- Hero Section แบบ Split Asymmetric โทนน้ำเงิน-ทองไฮเทค -->
-      <div class="relative rounded-3xl bg-gradient-to-br from-[#071226] via-[#0e2654] to-[#1a3f8a] p-7 md:p-11 text-white shadow-2xl border border-amber-400/30 overflow-hidden">
+      <!-- Hero Section โทนน้ำเงิน-ทองไฮเทค -->
+      <div class="relative rounded-3xl bg-gradient-to-br from-[#071226] via-[#0e2654] to-[#1a3f8a] p-7 md:p-11 text-white shadow-2xl border border-amber-400/35 overflow-hidden">
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-400/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-400/20 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -233,315 +289,327 @@
             </h1>
 
             <p class="text-blue-100/90 text-sm md:text-base leading-relaxed max-w-2xl">
-              แพลตฟอร์มความรู้ยุคใหม่เพื่อสร้างภูมิคุ้มกันทางดิจิทัล เจาะลึกครบทั้ง 3 มิติ ได้แก่ <strong>กฎหมายไซเบอร์ จริยธรรมดิจิทัล และความปลอดภัยข้อมูล</strong> เพื่อช่วยให้ประชาชนทั่วไป นักช้อปออนไลน์ และผู้สูงอายุป้องกันทรัพย์สินและรับมือกลโกงได้อย่างทันท่วงที
+              แพลตฟอร์มความรู้เพื่อสร้างภูมิคุ้มกันทางดิจิทัล เจาะลึกครบทั้ง 3 มิติ ได้แก่ <strong>กฎหมายไซเบอร์ จริยธรรมดิจิทัล และความปลอดภัยข้อมูล</strong> พร้อมแบบทดสอบก่อนเรียนและแบบทดสอบวัดความเข้าใจท้ายทุกหัวข้อ เพื่อปกป้องทรัพย์สินของคุณอย่างยั่งยืน
             </p>
 
             <div class="flex flex-wrap gap-3 pt-2">
-              <button type="button" onclick="navigateTo('law')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-[#08142b] font-extrabold text-sm md:text-base shadow-[0_8px_24px_rgba(234,179,8,0.35)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
-                <span>เข้าสู่บทเรียนทันที</span>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" /></svg>
+              <!-- กดปุ่มเข้าสู่บทเรียน -> เปิดแบบทดสอบก่อนเรียน 5 ข้อ -->
+              <button type="button" onclick="openPretestModal()" class="group inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 text-[#08142b] font-extrabold text-sm md:text-base shadow-[0_8px_24px_rgba(234,179,8,0.35)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+                <span>เข้าสู่บทเรียน (ทำแบบทดสอบก่อนเรียน 5 ข้อ)</span>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+                </svg>
               </button>
-              <button type="button" onclick="navigateTo('casestudy')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm md:text-base border border-blue-200/30 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
+
+              <button type="button" onclick="navigateTo('casestudy')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm md:text-base border border-blue-200/30 transition-all hover:-translate-y-0.5 cursor-pointer">
                 <span>วิเคราะห์กรณีศึกษา</span>
               </button>
-              <button type="button" onclick="navigateTo('quiz')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-amber-200 font-semibold text-sm md:text-base border border-amber-300/30 transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
-                <span>ทดสอบภูมิคุ้มกัน</span>
+
+              <button type="button" onclick="navigateTo('quiz')" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-amber-200 font-semibold text-sm md:text-base border border-amber-300/30 transition-all hover:-translate-y-0.5 cursor-pointer">
+                <span>แบบทดสอบรวม</span>
               </button>
             </div>
           </div>
 
-          <!-- ภาพประกอบโฮโลแกรม SVG สร้างขึ้นเอง พร้อมคำอธิบายภาพ -->
+          <!-- ภาพประกอบเวกเตอร์ SVG สร้างเอง -->
           <figure class="lg:col-span-5 flex flex-col items-center">
-            <svg viewBox="0 0 340 250" class="w-full max-w-sm h-auto drop-shadow-2xl" role="img" aria-label="แผนภาพเกราะป้องกันข้อมูลและการเงินดิจิทัล">
+            <svg viewBox="0 0 360 280" class="w-full max-w-sm h-auto drop-shadow-2xl" role="img" aria-label="ภาพประกอบโล่เกราะป้องกันข้อมูลและการเงินดิจิทัล">
               <defs>
-                <linearGradient id="vaultBg" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#0f2557" />
-                  <stop offset="100%" stop-color="#1d4ed8" />
+                <linearGradient id="heroShield" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e40af" />
+                  <stop offset="100%" stop-color="#0a1931" />
                 </linearGradient>
-                <linearGradient id="vaultGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <linearGradient id="heroGold" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#fef08a" />
                   <stop offset="50%" stop-color="#eab308" />
                   <stop offset="100%" stop-color="#b45309" />
                 </linearGradient>
               </defs>
-              <!-- วงแหวนเรดาร์ไซเบอร์ -->
-              <circle cx="170" cy="122" r="95" fill="none" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 5" />
-              <circle cx="170" cy="122" r="72" fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" />
-              <!-- โล่หลักตรงกลาง -->
-              <path d="M170 42 L232 68 V126 C232 167 204 198 170 212 C136 198 108 167 108 126 V68 L170 42 Z" fill="url(#vaultBg)" stroke="url(#vaultGold)" stroke-width="3.5" />
-              <!-- แม่กุญแจสีทอง -->
-              <rect x="148" y="114" width="44" height="36" rx="8" fill="url(#vaultGold)" />
-              <path d="M156 114 V100 C156 90 184 90 184 100 V114" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round" />
-              <circle cx="170" cy="130" r="4.5" fill="#0a1931" />
-              <rect x="168.3" y="133" width="3.4" height="8" rx="1.5" fill="#0a1931" />
-              <!-- ป้ายสถานะซ้าย-ขวา -->
-              <rect x="18" y="42" width="96" height="34" rx="10" fill="#0a1931" fill-opacity="0.92" stroke="#eab308" stroke-width="1.2" />
-              <text x="66" y="57" text-anchor="middle" font-size="9" font-weight="bold" fill="#fde047">2FA PROTECTED</text>
-              <text x="66" y="69" text-anchor="middle" font-size="8" fill="#bfdbfe">ยืนยันตัวตน 2 ชั้น</text>
-              <rect x="226" y="168" width="100" height="34" rx="10" fill="#0a1931" fill-opacity="0.92" stroke="#60a5fa" stroke-width="1.2" />
-              <text x="276" y="183" text-anchor="middle" font-size="9" font-weight="bold" fill="#93c5fd">AOC HOTLINE</text>
-              <text x="276" y="195" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fde047">โทร 1441 (24 ชม.)</text>
+              <circle cx="180" cy="140" r="118" fill="none" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6" />
+              <circle cx="180" cy="140" r="92" fill="none" stroke="#facc15" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="12 6" />
+              <path d="M180 42 L252 72 V142 C252 194 218 226 180 242 C142 226 108 194 108 142 V72 L180 42 Z" fill="url(#heroShield)" stroke="url(#heroGold)" stroke-width="3.5" />
+              <rect x="155" y="130" width="50" height="40" rx="8" fill="url(#heroGold)" />
+              <path d="M164 130 V116 C164 106 196 106 196 116 V130" fill="none" stroke="#fef08a" stroke-width="6" stroke-linecap="round" />
+              <circle cx="180" cy="147" r="4.5" fill="#0a1931" />
+              <rect x="178" y="149" width="4" height="10" rx="2" fill="#0a1931" />
+              <!-- ป้ายลอย 3 มิติ -->
+              <rect x="20" y="54" width="96" height="32" rx="10" fill="#0a1931" fill-opacity="0.92" stroke="#facc15" stroke-width="1.3" />
+              <text x="68" y="74" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#fde047">2FA SECURED</text>
+              <rect x="242" y="182" width="102" height="32" rx="10" fill="#0a1931" fill-opacity="0.92" stroke="#60a5fa" stroke-width="1.3" />
+              <text x="293" y="202" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#93c5fd">AOC 1441 · 24H</text>
             </svg>
             <figcaption class="text-xs text-blue-200/85 mt-2 text-center">
-              ภาพประกอบ: ระบบเกราะป้องกันข้อมูลและธุรกรรมการเงินดิจิทัล 3 มิติ (สร้างด้วยเวกเตอร์ SVG)
+              ภาพประกอบ: ระบบเกราะป้องกันข้อมูลและธุรกรรมทางการเงินดิจิทัล (เวกเตอร์ SVG สร้างเอง)
             </figcaption>
           </figure>
         </div>
       </div>
 
-      <!-- แถบสถิติภัยไซเบอร์ -->
+      <!-- สถิติภัยไซเบอร์ 3 การ์ด -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-amber-400/30 shadow-lg transition-transform duration-300 hover:-translate-y-1">
-          <div class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">ความเสียหายรวม</div>
-          <div class="text-3xl font-extrabold tracking-tight">&gt; 10,000 <span class="text-base font-semibold text-amber-300">ล้านบาท/ปี</span></div>
+        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-amber-400/35 shadow-lg cyber-card">
+          <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">ความเสียหายรวม</div>
+          <div class="text-3xl font-extrabold">&gt; 10,000 <span class="text-base font-semibold text-amber-300">ล้านบาท/ปี</span></div>
           <p class="text-xs text-blue-200 mt-1.5">มูลค่าความเสียหายจากคดีหลอกลวงออนไลน์ในประเทศไทย</p>
         </div>
-        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-blue-400/30 shadow-lg transition-transform duration-300 hover:-translate-y-1">
-          <div class="text-xs font-semibold text-blue-300 uppercase tracking-wider mb-2">บัญชีม้าในระบบ</div>
-          <div class="text-3xl font-extrabold tracking-tight">&gt; 100,000 <span class="text-base font-semibold text-amber-300">บัญชี</span></div>
+        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-blue-400/35 shadow-lg cyber-card">
+          <div class="text-xs font-bold text-blue-300 uppercase tracking-wider mb-2">บัญชีม้าในระบบ</div>
+          <div class="text-3xl font-extrabold">&gt; 100,000 <span class="text-base font-semibold text-amber-300">บัญชี</span></div>
           <p class="text-xs text-blue-200 mt-1.5">บัญชีต้องสงสัยที่ถูกระงับและเฝ้าระวังตาม พ.ร.ก. ไซเบอร์</p>
         </div>
-        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-amber-400/30 shadow-lg transition-transform duration-300 hover:-translate-y-1">
-          <div class="text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">ศูนย์อายัดบัญชี 24 ชม.</div>
-          <div class="text-3xl font-extrabold tracking-tight text-amber-300">โทร 1441</div>
-          <p id="home-quiz-status" class="text-xs text-blue-200 mt-1.5">สายด่วนศูนย์ AOC แจ้งระงับบัญชีม้าได้ทันทีตลอด 24 ชั่วโมง</p>
+        <div class="rounded-2xl bg-gradient-to-br from-[#0a1931] to-[#163a70] p-6 text-white border border-amber-400/35 shadow-lg cyber-card">
+          <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">ศูนย์อายัดบัญชี 24 ชม.</div>
+          <div class="text-3xl font-extrabold text-amber-300">โทร 1441</div>
+          <p id="home-score-status" class="text-xs text-blue-200 mt-1.5">สายด่วนศูนย์ AOC แจ้งระงับบัญชีม้าได้ทันทีตลอด 24 ชั่วโมง</p>
         </div>
       </div>
 
-      <!-- 3 เสาหลักความรู้ -->
+      <!-- 3 มิติความรู้ -->
       <div>
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Core Knowledge Pillars</span>
-            <h2 class="text-2xl font-extrabold text-[#0a1931] mt-0.5">3 มิติสำคัญของการป้องกันภัยไซเบอร์</h2>
-          </div>
-          <p class="text-xs text-slate-500">คลิกที่แต่ละการ์ดเพื่อเข้าสู่บทเรียนเชิงลึกได้ทันที</p>
+        <div class="mb-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Core Knowledge Pillars</span>
+          <h2 class="text-2xl font-extrabold text-ink text-[#0a1931] mt-0.5">3 มิติสำคัญของการป้องกันภัยไซเบอร์</h2>
         </div>
-
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <button type="button" onclick="navigateTo('law')" class="cyber-card text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+          <button type="button" onclick="navigateTo('law')" class="cyber-card text-left bg-white/95 rounded-2xl p-6 border border-blue-100 hover:border-amber-400 cursor-pointer flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0a1931] to-[#1d4ed8] text-amber-300 flex items-center justify-center font-extrabold shadow-md">01</span>
-                <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">มิติที่ 1 · LAW</span>
-              </div>
-              <h3 class="text-xl font-bold text-[#0a1931] group-hover:text-blue-700 transition-colors mb-2">กฎหมายดิจิทัล</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">เข้าใจ พ.ร.บ. คอมพิวเตอร์ฯ และ พ.ร.ก. ปราบปรามอาชญากรรมทางเทคโนโลยี โทษบัญชีม้า และสิทธิการอายัดบัญชีทันที</p>
+              <span class="inline-block text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full mb-3">มิติที่ 1 · LAW</span>
+              <h3 class="text-xl font-bold text-ink text-[#0a1931] mb-2">กฎหมายดิจิทัล</h3>
+              <p class="text-sm text-muted text-slate-600 leading-relaxed">เข้าใจ พ.ร.บ. คอมพิวเตอร์ฯ และ พ.ร.ก. ปราบปรามอาชญากรรมทางเทคโนโลยี โทษบัญชีม้า และสิทธิการอายัดบัญชีทันที</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-blue-800 group-hover:text-amber-600">เปิดอ่านบทเรียน &rarr;</div>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark-divider text-xs font-bold text-blue-700 ref-link">เปิดอ่านบทเรียน →</div>
           </button>
 
-          <button type="button" onclick="navigateTo('ethics')" class="cyber-card text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+          <button type="button" onclick="navigateTo('ethics')" class="cyber-card text-left bg-white/95 rounded-2xl p-6 border border-blue-100 hover:border-amber-400 cursor-pointer flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0a1931] to-[#1d4ed8] text-amber-300 flex items-center justify-center font-extrabold shadow-md">02</span>
-                <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">มิติที่ 2 · ETHICS</span>
-              </div>
-              <h3 class="text-xl font-bold text-[#0a1931] group-hover:text-blue-700 transition-colors mb-2">จริยธรรมดิจิทัล</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">วิเคราะห์ความสมดุลระหว่างความปลอดภัยทางการเงินกับสิทธิความเป็นส่วนตัว (Privacy) และความรับผิดชอบของแพลตฟอร์ม</p>
+              <span class="inline-block text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full mb-3">มิติที่ 2 · ETHICS</span>
+              <h3 class="text-xl font-bold text-ink text-[#0a1931] mb-2">จริยธรรมดิจิทัล</h3>
+              <p class="text-sm text-muted text-slate-600 leading-relaxed">วิเคราะห์ความสมดุลระหว่างความปลอดภัยทางการเงินกับสิทธิความเป็นส่วนตัว (Privacy) และความรับผิดชอบของแพลตฟอร์ม</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-blue-800 group-hover:text-amber-600">เปิดอ่านบทเรียน &rarr;</div>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark-divider text-xs font-bold text-blue-700 ref-link">เปิดอ่านบทเรียน →</div>
           </button>
 
-          <button type="button" onclick="navigateTo('security')" class="cyber-card text-left rounded-2xl p-6 cursor-pointer flex flex-col justify-between group">
+          <button type="button" onclick="navigateTo('security')" class="cyber-card text-left bg-white/95 rounded-2xl p-6 border border-blue-100 hover:border-amber-400 cursor-pointer flex flex-col justify-between">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0a1931] to-[#1d4ed8] text-amber-300 flex items-center justify-center font-extrabold shadow-md">03</span>
-                <span class="text-[11px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">มิติที่ 3 · SECURITY</span>
-              </div>
-              <h3 class="text-xl font-bold text-[#0a1931] group-hover:text-blue-700 transition-colors mb-2">ความปลอดภัยดิจิทัล</h3>
-              <p class="text-sm text-slate-600 leading-relaxed">ป้องกัน Phishing SMS และแอปดูดเงินด้วย 2FA พร้อมแผนรับมือเหตุฉุกเฉิน 4 ขั้นตอนที่นำไปใช้ได้จริง</p>
+              <span class="inline-block text-[11px] font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-full mb-3">มิติที่ 3 · SECURITY</span>
+              <h3 class="text-xl font-bold text-ink text-[#0a1931] mb-2">ความปลอดภัยดิจิทัล</h3>
+              <p class="text-sm text-muted text-slate-600 leading-relaxed">ป้องกัน Phishing SMS และแอปดูดเงินด้วย 2FA พร้อมแผนรับมือเหตุฉุกเฉิน 4 ขั้นตอนที่นำไปใช้ได้จริง</p>
             </div>
-            <div class="mt-5 pt-3 border-t border-slate-100 text-xs font-bold text-blue-800 group-hover:text-amber-600">เปิดอ่านบทเรียน &rarr;</div>
+            <div class="mt-5 pt-3 border-t border-slate-100 dark-divider text-xs font-bold text-blue-700 ref-link">เปิดอ่านบทเรียน →</div>
           </button>
         </div>
       </div>
 
-      <!-- การนำความรู้ไปใช้ & กลุ่มเป้าหมาย -->
+      <!-- กลุ่มเป้าหมาย + การนำความรู้ไปใช้ -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="cyber-card cyber-card-gold rounded-2xl p-6 md:p-7 lg:col-span-7">
-          <h3 class="text-lg font-extrabold text-[#0a1931] mb-4">ผู้อ่านจะนำความรู้ไปประยุกต์ใช้อย่างไร?</h3>
-          <div class="space-y-3 text-sm text-slate-700">
-            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+        <div class="lg:col-span-7 cyber-card bg-white/95 rounded-2xl p-6 border border-amber-300/80 shadow-sm">
+          <h3 class="text-lg font-extrabold text-ink text-[#0a1931] mb-4">ผู้อ่านจะนำความรู้ไปประยุกต์ใช้อย่างไร?</h3>
+          <div class="space-y-3 text-sm text-muted text-slate-700">
+            <div class="surface-soft flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
               <span class="w-6 h-6 rounded-full bg-[#0a1931] text-amber-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
               <span><strong>ตรวจสอบก่อนคลิกและก่อนโอน:</strong> แยกแยะโดเมนปลอม SMS หลอกลวง และปฏิเสธการรับจ้างเปิดบัญชีม้าได้อย่างมั่นใจ</span>
             </div>
-            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="surface-soft flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
               <span class="w-6 h-6 rounded-full bg-[#0a1931] text-amber-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
               <span><strong>เสริมเกราะให้อุปกรณ์และบัญชี:</strong> ตั้งค่า 2FA ไม่อนุญาตสิทธิ์ควบคุมเครื่อง (Accessibility) และติดตั้งแอปจาก Store ทางการเท่านั้น</span>
             </div>
-            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+            <div class="surface-soft flex items-start gap-3 p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
               <span class="w-6 h-6 rounded-full bg-[#0a1931] text-amber-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
               <span><strong>รับมือเหตุฉุกเฉินอย่างมีสติ:</strong> รู้ขั้นตอนตัดอินเทอร์เน็ต อายัดบัญชีผ่านศูนย์ AOC 1441 และแจ้งความออนไลน์อย่างถูกต้อง</span>
             </div>
           </div>
         </div>
 
-        <div class="cyber-card rounded-2xl p-6 md:p-7 lg:col-span-5">
-          <h3 class="text-lg font-extrabold text-[#0a1931] mb-4">กลุ่มเป้าหมายหลัก</h3>
+        <div class="lg:col-span-5 cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 shadow-sm">
+          <h3 class="text-lg font-extrabold text-ink text-[#0a1931] mb-4">กลุ่มเป้าหมายหลัก</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-sm text-[#0a1931]">ประชาชนทั่วไป</div>
-              <div class="text-xs text-slate-500 mt-1">ผู้ใช้งาน Mobile Banking และโซเชียลมีเดีย</div>
+            <div class="surface-soft p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-sm text-ink text-[#0a1931]">ประชาชนทั่วไป</div>
+              <div class="text-xs text-subtle text-slate-500 mt-1">ผู้ใช้งาน Mobile Banking และโซเชียลมีเดีย</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-sm text-[#0a1931]">ผู้สูงอายุ</div>
-              <div class="text-xs text-slate-500 mt-1">กลุ่มเสี่ยงสำคัญต่อแก๊งคอลเซ็นเตอร์</div>
+            <div class="surface-soft p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-sm text-ink text-[#0a1931]">ผู้สูงอายุ</div>
+              <div class="text-xs text-subtle text-slate-500 mt-1">กลุ่มเสี่ยงสำคัญต่อแก๊งคอลเซ็นเตอร์</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-sm text-[#0a1931]">นักช้อปออนไลน์</div>
-              <div class="text-xs text-slate-500 mt-1">ป้องกันเพจปลอมและลิงก์จ่ายเงินปลอม</div>
+            <div class="surface-soft p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-sm text-ink text-[#0a1931]">นักช้อปออนไลน์</div>
+              <div class="text-xs text-subtle text-slate-500 mt-1">ป้องกันเพจปลอมและลิงก์จ่ายเงินปลอม</div>
             </div>
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="font-bold text-sm text-[#0a1931]">นักศึกษา/วัยทำงาน</div>
-              <div class="text-xs text-slate-500 mt-1">ป้องกันหลอกสมัครงานและบัญชีม้า</div>
+            <div class="surface-soft p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div class="font-bold text-sm text-ink text-[#0a1931]">นักศึกษา/วัยทำงาน</div>
+              <div class="text-xs text-subtle text-slate-500 mt-1">ป้องกันหลอกสมัครงานและบัญชีม้า</div>
             </div>
           </div>
         </div>
       </div>
+
+      <!-- ปุ่มนำทางไปหน้าถัดไป -->
+      <div class="flex justify-end pt-2">
+        <button type="button" onclick="openPretestModal()" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: กฎหมายดิจิทัล</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </button>
+      </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 2: กฎหมายดิจิทัล (Digital Law) -->
-    <!-- =================================================================== -->
-    <section id="page-law" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
+    <!-- ==================== หน้า 2: กฎหมายดิจิทัล (Digital Law) ==================== -->
+    <section id="page-law" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
         <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 01 · Digital Law</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">กฎหมายดิจิทัลที่เกี่ยวข้อง</h1>
+        <h1 class="text-2xl md:text-4xl font-extrabold">กฎหมายดิจิทัลที่เกี่ยวข้อง</h1>
         <p class="text-blue-100/90 text-sm md:text-base mt-2">สรุปกฎหมายไทยที่ใช้ปราบปรามการหลอกลวงทางการเงินออนไลน์และบัญชีม้า พร้อมลิงก์ต้นฉบับและตัวอย่างการนำไปใช้</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="cyber-card rounded-2xl p-6 md:p-7 border-t-4 border-t-[#163a70]">
-          <span class="inline-block text-xs font-bold text-blue-900 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full mb-3">กฎหมายฉบับที่ 1</span>
-          <h2 class="text-xl font-extrabold text-[#0a1931] mb-3">พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560)</h2>
-          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-            ใช้ดำเนินคดีกับผู้ที่เข้าถึงระบบคอมพิวเตอร์โดยมิชอบ การสร้างเว็บไซต์ปลอม (Phishing) และการนำเข้าข้อมูลอันเป็นเท็จเพื่อหลอกลวงประชาชน
-          </p>
-          <div class="bg-blue-50/80 rounded-xl p-4 border border-blue-100 space-y-2 text-sm text-slate-700 mb-4">
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 border-t-4 border-t-[#163a70]">
+          <span class="inline-block text-xs font-bold text-blue-900 bg-blue-100 px-3 py-1 rounded-full mb-3">กฎหมายฉบับที่ 1</span>
+          <h2 class="text-xl font-extrabold text-ink text-[#0a1931] mb-3">พ.ร.บ. ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 (แก้ไขเพิ่มเติม พ.ศ. 2560)</h2>
+          <p class="text-sm text-muted text-slate-600 mb-4 leading-relaxed">ใช้ดำเนินคดีกับผู้ที่เข้าถึงระบบคอมพิวเตอร์โดยมิชอบ การสร้างเว็บไซต์ปลอม (Phishing) และการนำเข้าข้อมูลอันเป็นเท็จเพื่อหลอกลวงประชาชน</p>
+          <div class="surface-soft bg-blue-50/70 rounded-xl p-4 border border-blue-100 space-y-2 text-sm text-muted text-slate-700 mb-4">
             <p><strong>• มาตรา 14 (1):</strong> นำเข้าสู่ระบบคอมพิวเตอร์ซึ่งข้อมูลที่บิดเบือน ปลอม หรืออันเป็นเท็จ โดยประการที่น่าจะเกิดความเสียหายแก่ประชาชน</p>
             <p><strong>• อัตราโทษสูงสุด:</strong> จำคุกไม่เกิน 5 ปี หรือปรับไม่เกิน 100,000 บาท หรือทั้งจำทั้งปรับ</p>
           </div>
-          <a href="https://www.mdes.go.th/law/detail/3587" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-amber-600 underline">
-            ตรวจสอบต้นฉบับกฎหมาย (กระทรวงดิจิทัลฯ MDES) &nearr;
+          <a href="https://www.mdes.go.th/law/detail/3587" target="_blank" rel="noopener noreferrer" class="ref-link inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-amber-600">
+            <span>ตรวจสอบต้นฉบับกฎหมาย (กระทรวงดิจิทัลฯ MDES) ↗</span>
           </a>
         </div>
 
-        <div class="cyber-card rounded-2xl p-6 md:p-7 border-t-4 border-t-amber-500">
-          <span class="inline-block text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full mb-3">กฎหมายฉบับที่ 2</span>
-          <h2 class="text-xl font-extrabold text-[#0a1931] mb-3">พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566</h2>
-          <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-            กฎหมายเฉพาะทางเพื่อตัดวงจรแก๊งคอลเซ็นเตอร์ <strong>บัญชีม้า</strong> และ <strong>ซิมม้า</strong> ให้อำนาจสถาบันการเงินระงับธุรกรรมต้องสงสัยได้ทันที
-          </p>
-          <div class="bg-amber-50/80 rounded-xl p-4 border border-amber-200/80 space-y-2 text-sm text-slate-700 mb-4">
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 border-t-4 border-t-amber-500">
+          <span class="inline-block text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full mb-3">กฎหมายฉบับที่ 2</span>
+          <h2 class="text-xl font-extrabold text-ink text-[#0a1931] mb-3">พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566</h2>
+          <p class="text-sm text-muted text-slate-600 mb-4 leading-relaxed">กฎหมายเฉพาะทางเพื่อตัดวงจรแก๊งคอลเซ็นเตอร์ <strong>บัญชีม้า</strong> และ <strong>ซิมม้า</strong> ให้อำนาจสถาบันการเงินระงับธุรกรรมต้องสงสัยได้ทันที</p>
+          <div class="surface-soft bg-amber-50/70 rounded-xl p-4 border border-amber-200/70 space-y-2 text-sm text-muted text-slate-700 mb-4">
             <p><strong>• มาตรา 6 &amp; 7:</strong> ผู้เสียหายแจ้งธนาคารหรือสายด่วน 1441 เพื่อระงับบัญชีต้องสงสัยชั่วคราวได้ทันที 72 ชั่วโมง</p>
             <p><strong>• มาตรา 9 (โทษบัญชีม้า/ซิมม้า):</strong> เปิดหรือยินยอมให้ผู้อื่นใช้บัญชี/ซิม จำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 300,000 บาท หรือทั้งจำทั้งปรับ</p>
           </div>
-          <a href="https://www.ratchakitcha.soc.go.th" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-amber-600 underline">
-            ตรวจสอบต้นฉบับราชกิจจานุเบกษา &nearr;
+          <a href="https://www.ratchakitcha.soc.go.th" target="_blank" rel="noopener noreferrer" class="ref-link inline-flex items-center gap-1.5 text-xs font-bold text-blue-800 hover:text-amber-600">
+            <span>ตรวจสอบต้นฉบับราชกิจจานุเบกษา ↗</span>
           </a>
         </div>
       </div>
 
-      <div class="cyber-card rounded-2xl p-6 md:p-7">
-        <h3 class="text-lg font-extrabold text-[#0a1931] mb-3">ตัวอย่างการนำกฎหมายไปใช้จริง (Practical Use Case)</h3>
-        <div class="p-5 rounded-2xl bg-amber-50/90 border-l-4 border-amber-500 text-sm text-slate-800 leading-relaxed">
-          <strong class="block text-[#0a1931] text-base mb-1">กรณีผู้เสียหายถูกหลอกโอนเงินจากเพจขายสินค้าปลอม</strong>
+      <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100">
+        <h3 class="text-lg font-extrabold text-ink text-[#0a1931] mb-3">ตัวอย่างการนำกฎหมายไปใช้จริง (Practical Use Case)</h3>
+        <div class="surface-soft p-5 rounded-2xl bg-amber-50/80 border-l-4 border-amber-500 text-sm text-muted text-slate-800 leading-relaxed">
+          <strong class="block mb-1 text-ink text-[#0a1931]">กรณีผู้เสียหายถูกหลอกโอนเงินจากเพจขายสินค้าปลอม</strong>
           เมื่อรู้ตัวว่าถูกหลอกโอนเงิน ผู้เสียหายสามารถใช้สิทธิตาม <strong>มาตรา 7 แห่ง พ.ร.ก. ป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยีฯ</strong> โทรแจ้งสายด่วนศูนย์ AOC <strong>1441</strong> เพื่อขอรหัสเคส (Bank Case ID) และอายัดบัญชีปลายทางทันที จากนั้นนำสลิปโอนเงินและหลักฐานแชทไปแจ้งความออนไลน์ที่ <strong>thaipoliceonline.go.th</strong> ภายใน 72 ชั่วโมง เพื่อดำเนินคดีกับทั้งเจ้าของบัญชีม้าและมิจฉาชีพ
         </div>
       </div>
+
+      <!-- แบบทดสอบท้ายหัวข้อ: กฎหมายดิจิทัล -->
+      <div id="topic-quiz-law"></div>
+
+      <!-- แถบนำทางหน้าก่อนหน้า / ถัดไป -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('home')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: หน้าแรก</span>
+        </button>
+        <button type="button" onclick="navigateTo('ethics')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: จริยธรรมดิจิทัล</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 3: จริยธรรมดิจิทัล (Digital Ethics) -->
-    <!-- =================================================================== -->
-    <section id="page-ethics" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
+    <!-- ==================== หน้า 3: จริยธรรมดิจิทัล (Digital Ethics) ==================== -->
+    <section id="page-ethics" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
         <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 02 · Digital Ethics</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">จริยธรรมดิจิทัลและการตัดสินใจ</h1>
+        <h1 class="text-2xl md:text-4xl font-extrabold">จริยธรรมดิจิทัลและการตัดสินใจ</h1>
         <p class="text-blue-100/90 text-sm md:text-base mt-2">วิเคราะห์ความขัดแย้งระหว่างความปลอดภัยทางการเงินกับสิทธิความเป็นส่วนตัว ระบุผู้ได้รับผลกระทบ และเปรียบเทียบทางเลือก 2 ทาง</p>
       </div>
 
-      <div class="cyber-card rounded-2xl p-6 md:p-7 space-y-6">
-        <div class="bg-gradient-to-r from-amber-50 to-blue-50 border border-amber-300/70 rounded-2xl p-5">
-          <h3 class="text-base md:text-lg font-extrabold text-[#0a1931] mb-2">ประเด็นจริยธรรม (Ethical Dilemma)</h3>
-          <p class="text-sm md:text-base text-slate-700 leading-relaxed">
+      <div class="cyber-card bg-white/95 rounded-2xl p-6 space-y-6 border border-blue-100">
+        <div class="surface-soft bg-gradient-to-r from-amber-50 to-blue-50 border border-amber-300/70 rounded-2xl p-5">
+          <h2 class="text-base md:text-lg font-extrabold text-ink text-[#0a1931] mb-2">ประเด็นจริยธรรม (Ethical Dilemma)</h2>
+          <p class="text-sm md:text-base text-muted text-slate-700 leading-relaxed">
             "เพื่อป้องกันการหลอกลวงทางการเงินผ่านแอปพลิเคชันแชท แพลตฟอร์มควรใช้ AI สแกนอ่านเนื้อหาข้อความส่วนตัว (Private Messages) ของผู้ใช้ทุกคนแบบอัตโนมัติเพื่อตรวจจับลิงก์มิจฉาชีพหรือไม่?"
           </p>
         </div>
 
         <div>
-          <h4 class="font-extrabold text-[#0a1931] mb-3 text-base">ผู้ได้รับผลกระทบ (Stakeholders)</h4>
+          <h3 class="font-extrabold text-ink text-[#0a1931] mb-3 text-base">ผู้ได้รับผลกระทบ (Stakeholders)</h3>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
-              <strong class="text-[#0a1931] block mb-1">1. ผู้ใช้งานทั่วไป</strong>
-              <span class="text-slate-600 text-xs leading-relaxed">ได้รับผลกระทบโดยตรงทั้งความปลอดภัยของทรัพย์สินและสิทธิความเป็นส่วนตัวในการสื่อสาร</span>
+            <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+              <strong class="text-ink text-[#0a1931] block mb-1">1. ผู้ใช้งานทั่วไป</strong>
+              <span class="text-muted text-slate-600 text-xs leading-relaxed">ได้รับผลกระทบโดยตรงทั้งความปลอดภัยของทรัพย์สินและสิทธิความเป็นส่วนตัวในการสื่อสาร</span>
             </div>
-            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
-              <strong class="text-[#0a1931] block mb-1">2. แพลตฟอร์มผู้ให้บริการ</strong>
-              <span class="text-slate-600 text-xs leading-relaxed">ต้องรักษาสมดุลระหว่างความเชื่อมั่นของผู้ใช้ ต้นทุนระบบป้องกัน และความรับผิดชอบต่อสังคม</span>
+            <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+              <strong class="text-ink text-[#0a1931] block mb-1">2. แพลตฟอร์มผู้ให้บริการ</strong>
+              <span class="text-muted text-slate-600 text-xs leading-relaxed">ต้องรักษาสมดุลระหว่างความเชื่อมั่นของผู้ใช้ ต้นทุนระบบป้องกัน และความรับผิดชอบต่อสังคม</span>
             </div>
-            <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-100">
-              <strong class="text-[#0a1931] block mb-1">3. ธนาคารและหน่วยงานรัฐ</strong>
-              <span class="text-slate-600 text-xs leading-relaxed">ได้รับผลกระทบจากปริมาณคดีหลอกลวงที่เพิ่มขึ้นหรือลดลงตามมาตรการคัดกรอง</span>
+            <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
+              <strong class="text-ink text-[#0a1931] block mb-1">3. ธนาคารและหน่วยงานรัฐ</strong>
+              <span class="text-muted text-slate-600 text-xs leading-relaxed">ได้รับผลกระทบจากปริมาณคดีหลอกลวงที่เพิ่มขึ้นหรือลดลงตามมาตรการคัดกรอง</span>
             </div>
           </div>
         </div>
 
         <div>
-          <h4 class="font-extrabold text-[#0a1931] mb-4 text-base">เปรียบเทียบทางเลือกเชิงจริยธรรม 2 ทาง</h4>
+          <h3 class="font-extrabold text-ink text-[#0a1931] mb-4 text-base">เปรียบเทียบทางเลือกเชิงจริยธรรม 2 ทาง</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="p-5 rounded-2xl border border-blue-200 bg-white">
+            <div class="surface-soft p-5 rounded-2xl border border-blue-200 bg-white">
               <span class="inline-block text-xs font-bold text-blue-900 bg-blue-100 px-3 py-1 rounded-full mb-3">ทางเลือกที่ 1</span>
-              <h5 class="text-lg font-bold text-[#0a1931] mb-2">ให้ AI สแกนข้อความแชทเพื่อความปลอดภัย</h5>
-              <p class="text-xs text-slate-500 mb-4">ระบบตรวจสอบข้อความและลิงก์ในห้องแชทส่วนตัวแบบเรียลไทม์ เพื่อสกัดกั้นมิจฉาชีพก่อนถึงตัวเหยื่อ</p>
-              <div class="space-y-2 text-sm">
-                <p class="text-emerald-700"><strong>✓ ข้อดี:</strong> ลดความเสียหายจากการหลอกโอนเงินและลิงก์ดูดเงินได้อย่างรวดเร็ว</p>
-                <p class="text-rose-700"><strong>✕ ข้อเสีย:</strong> ละเมิดสิทธิความเป็นส่วนตัวขั้นพื้นฐาน (Privacy) และเสี่ยงต่อการนำข้อมูลสนทนาไปใช้ในทางมิชอบ</p>
-              </div>
+              <h4 class="text-lg font-bold text-ink text-[#0a1931] mb-2">ให้ AI สแกนข้อความแชทเพื่อความปลอดภัย</h4>
+              <p class="text-xs text-subtle text-slate-500 mb-3">ระบบตรวจสอบข้อความและลิงก์ในห้องแชทส่วนตัวแบบเรียลไทม์ เพื่อสกัดกั้นมิจฉาชีพก่อนถึงตัวเหยื่อ</p>
+              <ul class="space-y-2 text-sm">
+                <li class="text-emerald-600"><strong>✓ ข้อดี:</strong> ลดความเสียหายจากการหลอกโอนเงินและลิงก์ดูดเงินได้อย่างรวดเร็ว</li>
+                <li class="text-rose-500"><strong>✕ ข้อเสีย:</strong> ละเมิดสิทธิความเป็นส่วนตัวขั้นพื้นฐาน (Privacy) และเสี่ยงต่อการนำข้อมูลสนทนาไปใช้ในทางมิชอบ</li>
+              </ul>
             </div>
 
-            <div class="p-5 rounded-2xl border border-amber-300 bg-white">
+            <div class="surface-soft p-5 rounded-2xl border border-amber-300 bg-white">
               <span class="inline-block text-xs font-bold text-amber-900 bg-amber-100 px-3 py-1 rounded-full mb-3">ทางเลือกที่ 2</span>
-              <h5 class="text-lg font-bold text-[#0a1931] mb-2">เข้ารหัสแบบ End-to-End และแจ้งเตือนลิงก์เสี่ยงฝั่งอุปกรณ์</h5>
-              <p class="text-xs text-slate-500 mb-4">รักษาความลับข้อความ 100% โดยเซิร์ฟเวอร์ไม่อ่านเนื้อหา แต่ให้ระบบแจ้งเตือนลิงก์อันตรายเมื่อผู้ใช้ยินยอมหรือกดรายงาน</p>
-              <div class="space-y-2 text-sm">
-                <p class="text-emerald-700"><strong>✓ ข้อดี:</strong> เคารพสิทธิมนุษยชนและความเป็นส่วนตัวตามมาตรฐานสากล (PDPA / GDPR) โปร่งใสตรวจสอบได้</p>
-                <p class="text-rose-700"><strong>✕ ข้อเสีย:</strong> ไม่สามารถสกัดกั้นกลโกงรูปแบบใหม่ที่ยังไม่เคยถูกรายงานได้ทันที</p>
-              </div>
+              <h4 class="text-lg font-bold text-ink text-[#0a1931] mb-2">เข้ารหัสแบบ End-to-End และแจ้งเตือนลิงก์เสี่ยงฝั่งอุปกรณ์</h4>
+              <p class="text-xs text-subtle text-slate-500 mb-3">รักษาความลับข้อความ 100% โดยเซิร์ฟเวอร์ไม่อ่านเนื้อหา แต่ให้ระบบแจ้งเตือนลิงก์อันตรายเมื่อผู้ใช้ยินยอมหรือกดรายงาน</p>
+              <ul class="space-y-2 text-sm">
+                <li class="text-emerald-600"><strong>✓ ข้อดี:</strong> เคารพสิทธิมนุษยชนและความเป็นส่วนตัวตามมาตรฐานสากล (PDPA / GDPR) โปร่งใสตรวจสอบได้</li>
+                <li class="text-rose-500"><strong>✕ ข้อเสีย:</strong> ไม่สามารถสกัดกั้นกลโกงรูปแบบใหม่ที่ยังไม่เคยถูกรายงานได้ทันที</li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div class="p-5 rounded-2xl bg-emerald-50/90 border-l-4 border-emerald-600 text-sm text-emerald-950 leading-relaxed">
-          <strong class="block text-base mb-1">ข้อเสนอเชิงจริยธรรมที่แนะนำพร้อมเหตุผล</strong>
+        <div class="surface-soft p-5 rounded-2xl bg-emerald-50/80 border-l-4 border-emerald-600 text-sm text-muted text-slate-800 leading-relaxed">
+          <strong class="block mb-1 text-ink text-[#0a1931]">ข้อเสนอเชิงจริยธรรมที่แนะนำพร้อมเหตุผล</strong>
           <strong>เลือกทางเลือกที่ 2 (Privacy by Design ควบคู่กับความยินยอม):</strong> เพราะความเป็นส่วนตัวในการสื่อสารเป็นสิทธิพื้นฐานที่ไม่ควรถูกละเมิด แพลตฟอร์มควรเข้ารหัสข้อความแบบ End-to-End พร้อมเพิ่มระบบ <strong>เตือนภัยลิงก์อันตรายฝั่งอุปกรณ์ (On-Device Warning)</strong> และช่องทางรายงานมิจฉาชีพที่รวดเร็ว เพื่อสร้างสมดุลระหว่างความปลอดภัยและการเคารพสิทธิส่วนบุคคลอย่างยั่งยืน
         </div>
       </div>
+
+      <!-- แบบทดสอบท้ายหัวข้อ: จริยธรรมดิจิทัล -->
+      <div id="topic-quiz-ethics"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('law')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: กฎหมายดิจิทัล</span>
+        </button>
+        <button type="button" onclick="navigateTo('security')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: ความปลอดภัยดิจิทัล</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 4: ความปลอดภัยดิจิทัล (Digital Security) -->
-    <!-- =================================================================== -->
-    <section id="page-security" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
+    <!-- ==================== หน้า 4: ความปลอดภัยดิจิทัล (Digital Security) ==================== -->
+    <section id="page-security" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
         <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 03 · Digital Security</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">ความปลอดภัยดิจิทัลและแผนรับมือเหตุฉุกเฉิน</h1>
+        <h1 class="text-2xl md:text-4xl font-extrabold">ความปลอดภัยดิจิทัลและแผนรับมือเหตุฉุกเฉิน</h1>
         <p class="text-blue-100/90 text-sm md:text-base mt-2">ระบุความเสี่ยงสำคัญทางไซเบอร์ มาตรการป้องกันที่ตรงจุด และลำดับขั้นตอนการรับมือเบื้องต้นเมื่อเกิดเหตุ</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="cyber-card rounded-2xl p-6 md:p-7 space-y-4">
-          <div>
-            <span class="text-xs font-bold text-rose-600 uppercase">Risk 01</span>
-            <h3 class="text-lg font-extrabold text-[#0a1931]">Phishing &amp; SMS ปลอมแนบลิงก์</h3>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            มิจฉาชีพส่ง SMS หรืออีเมลปลอมอ้างเป็นธนาคารหรือหน่วยงานรัฐ สร้างความตื่นตระหนกเพื่อหลอกให้คลิกลิงก์ไปกรอกรหัสผ่าน ข้อมูลบัตรเครดิต หรือรหัส OTP
-          </p>
-          <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-4">
-            <h4 class="text-sm font-bold text-[#0a1931] mb-2">มาตรการป้องกันที่ตรงจุด</h4>
-            <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 space-y-4">
+          <span class="inline-block text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">ความเสี่ยงที่ 1</span>
+          <h2 class="text-lg font-extrabold text-ink text-[#0a1931]">Phishing &amp; SMS ปลอมแนบลิงก์</h2>
+          <p class="text-sm text-muted text-slate-600 leading-relaxed">มิจฉาชีพส่ง SMS หรืออีเมลปลอมอ้างเป็นธนาคารหรือหน่วยงานรัฐ สร้างความตื่นตระหนกเพื่อหลอกให้คลิกลิงก์ไปกรอกรหัสผ่าน ข้อมูลบัตรเครดิต หรือรหัส OTP</p>
+          <div class="surface-soft bg-blue-50/70 border border-blue-200 rounded-xl p-4">
+            <h3 class="text-sm font-bold text-ink text-[#0a1931] mb-2">มาตรการป้องกันที่ตรงจุด</h3>
+            <ul class="text-xs text-muted text-slate-700 space-y-1.5 list-disc list-inside">
               <li>ยึดหลัก <strong>Zero Trust (ไม่เชื่อ-ไม่รีบ-ไม่คลิก)</strong> ลิงก์จากข้อความ SMS</li>
               <li>ตรวจสอบชื่อโดเมนจริงเสมอ (หน่วยงานรัฐไทยต้องลงท้ายด้วย <strong>.go.th</strong>)</li>
               <li>เปิดใช้งาน <strong>2FA (Two-Factor Authentication)</strong> และอ่านยอดเงินในข้อความ OTP ทุกครั้งก่อนกรอก</li>
@@ -549,17 +617,13 @@
           </div>
         </div>
 
-        <div class="cyber-card rounded-2xl p-6 md:p-7 space-y-4">
-          <div>
-            <span class="text-xs font-bold text-amber-700 uppercase">Risk 02</span>
-            <h3 class="text-lg font-extrabold text-[#0a1931]">มัลแวร์และแอปพลิเคชันดูดเงิน (APK)</h3>
-          </div>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            การใช้จิตวิทยา (Social Engineering) หลอกให้เหยื่อติดตั้งไฟล์แอปนอก Store ทางการ และเปิดสิทธิ์ควบคุมหน้าจอระยะไกล (Accessibility Service)
-          </p>
-          <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
-            <h4 class="text-sm font-bold text-[#0a1931] mb-2">มาตรการป้องกันที่ตรงจุด</h4>
-            <ul class="text-xs text-slate-700 space-y-1.5 list-disc list-inside">
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 space-y-4">
+          <span class="inline-block text-xs font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full">ความเสี่ยงที่ 2</span>
+          <h2 class="text-lg font-extrabold text-ink text-[#0a1931]">มัลแวร์และแอปพลิเคชันดูดเงิน (APK)</h2>
+          <p class="text-sm text-muted text-slate-600 leading-relaxed">การใช้จิตวิทยา (Social Engineering) หลอกให้เหยื่อติดตั้งไฟล์แอปนอก Store ทางการ และเปิดสิทธิ์ควบคุมหน้าจอระยะไกล (Accessibility Service)</p>
+          <div class="surface-soft bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+            <h3 class="text-sm font-bold text-ink text-[#0a1931] mb-2">มาตรการป้องกันที่ตรงจุด</h3>
+            <ul class="text-xs text-muted text-slate-700 space-y-1.5 list-disc list-inside">
               <li>ติดตั้งแอปจาก <strong>App Store</strong> หรือ <strong>Google Play Store</strong> เท่านั้น ห้ามติดตั้งไฟล์ .apk</li>
               <li>ปิดสิทธิ์การติดตั้งแอปจากแหล่งที่ไม่รู้จัก (Install Unknown Apps)</li>
               <li>ไม่อนุญาตสิทธิ์ <strong>Accessibility Service</strong> ให้แอปแปลกปลอม และอัปเดตระบบปฏิบัติการสม่ำเสมอ</li>
@@ -568,88 +632,98 @@
         </div>
       </div>
 
-      <div class="cyber-card cyber-card-gold rounded-2xl p-6 md:p-7">
-        <h3 class="text-lg font-extrabold text-[#0a1931] mb-4">ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ (Incident Response Plan)</h3>
+      <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-amber-300/80">
+        <h3 class="text-lg font-extrabold text-ink text-[#0a1931] mb-4">ลำดับการรับมือเบื้องต้นเมื่อเกิดเหตุ (Incident Response Plan)</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div class="p-4 rounded-xl bg-gradient-to-b from-blue-50/70 to-white border border-blue-100">
+          <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
             <span class="inline-block text-[11px] font-extrabold text-[#0a1931] bg-gradient-to-r from-amber-300 to-amber-400 px-2.5 py-0.5 rounded-md mb-2">STEP 1</span>
-            <h4 class="font-bold text-[#0a1931] text-sm mb-1">ตัดการเชื่อมต่อทันที</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">เปิดโหมดเครื่องบิน (Airplane Mode) ปิด Wi-Fi หรือถอดซิม เพื่อหยุดการควบคุมเครื่องระยะไกล</p>
+            <h4 class="font-bold text-ink text-[#0a1931] text-sm mb-1">ตัดการเชื่อมต่อทันที</h4>
+            <p class="text-xs text-muted text-slate-600 leading-relaxed">เปิดโหมดเครื่องบิน (Airplane Mode) ปิด Wi-Fi หรือถอดซิม เพื่อหยุดการควบคุมเครื่องระยะไกล</p>
           </div>
-          <div class="p-4 rounded-xl bg-gradient-to-b from-blue-50/70 to-white border border-blue-100">
+          <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
             <span class="inline-block text-[11px] font-extrabold text-[#0a1931] bg-gradient-to-r from-amber-300 to-amber-400 px-2.5 py-0.5 rounded-md mb-2">STEP 2</span>
-            <h4 class="font-bold text-[#0a1931] text-sm mb-1">อายัดบัญชี / บัตร</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">ใช้โทรศัพท์เครื่องอื่นโทรสายด่วนศูนย์ AOC 1441 หรือ Call Center ธนาคารเพื่อระงับบัญชีทันที</p>
+            <h4 class="font-bold text-ink text-[#0a1931] text-sm mb-1">อายัดบัญชี / บัตร</h4>
+            <p class="text-xs text-muted text-slate-600 leading-relaxed">ใช้โทรศัพท์เครื่องอื่นโทรสายด่วนศูนย์ AOC 1441 หรือ Call Center ธนาคารเพื่อระงับบัญชีทันที</p>
           </div>
-          <div class="p-4 rounded-xl bg-gradient-to-b from-blue-50/70 to-white border border-blue-100">
+          <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
             <span class="inline-block text-[11px] font-extrabold text-[#0a1931] bg-gradient-to-r from-amber-300 to-amber-400 px-2.5 py-0.5 rounded-md mb-2">STEP 3</span>
-            <h4 class="font-bold text-[#0a1931] text-sm mb-1">เปลี่ยนรหัสผ่านสำคัญ</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">เปลี่ยนรหัสผ่านแอปธนาคาร อีเมล และโซเชียลมีเดียทั้งหมดผ่านอุปกรณ์อื่นที่ปลอดภัย</p>
+            <h4 class="font-bold text-ink text-[#0a1931] text-sm mb-1">เปลี่ยนรหัสผ่านสำคัญ</h4>
+            <p class="text-xs text-muted text-slate-600 leading-relaxed">เปลี่ยนรหัสผ่านแอปธนาคาร อีเมล และโซเชียลมีเดียทั้งหมดผ่านอุปกรณ์อื่นที่ปลอดภัย</p>
           </div>
-          <div class="p-4 rounded-xl bg-gradient-to-b from-blue-50/70 to-white border border-blue-100">
+          <div class="surface-soft p-4 rounded-xl bg-blue-50/60 border border-blue-100">
             <span class="inline-block text-[11px] font-extrabold text-[#0a1931] bg-gradient-to-r from-amber-300 to-amber-400 px-2.5 py-0.5 rounded-md mb-2">STEP 4</span>
-            <h4 class="font-bold text-[#0a1931] text-sm mb-1">แจ้งความและล้างเครื่อง</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">รวบรวมหลักฐานแจ้งความออนไลน์ thaipoliceonline.go.th และล้างเครื่อง (Factory Reset) ก่อนใช้งานใหม่</p>
+            <h4 class="font-bold text-ink text-[#0a1931] text-sm mb-1">แจ้งความและล้างเครื่อง</h4>
+            <p class="text-xs text-muted text-slate-600 leading-relaxed">รวบรวมหลักฐานแจ้งความออนไลน์ thaipoliceonline.go.th และล้างเครื่อง (Factory Reset)</p>
           </div>
         </div>
       </div>
+
+      <!-- แบบทดสอบท้ายหัวข้อ: ความปลอดภัยดิจิทัล -->
+      <div id="topic-quiz-security"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('ethics')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: จริยธรรมดิจิทัล</span>
+        </button>
+        <button type="button" onclick="navigateTo('casestudy')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: กรณีศึกษา</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 5: กรณีศึกษา (Case Study) -->
-    <!-- =================================================================== -->
-    <section id="page-casestudy" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
+    <!-- ==================== หน้า 5: กรณีศึกษา (Case Study) ==================== -->
+    <section id="page-casestudy" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
         <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 04 · Case Study</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">กรณีศึกษาจำลอง: SMS ปลอมอ้างเป็นกรมสรรพากร</h1>
+        <h1 class="text-2xl md:text-4xl font-extrabold">กรณีศึกษาจำลอง: SMS ปลอมอ้างเป็นกรมสรรพากร</h1>
         <p class="text-blue-100/90 text-sm md:text-base mt-2">วิเคราะห์เหตุการณ์จำลองด้วยข้อมูลสมมติครบทั้ง 3 มิติ ระบุบริบท จุดตัดสินใจ และแนวทางรับมือพร้อมเหตุผล</p>
       </div>
 
-      <div class="cyber-card rounded-2xl p-6 md:p-7">
+      <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <!-- ภาพประกอบจำลอง SMS ปลอม (สร้างด้วย SVG พร้อมคำอธิบายภาพ) -->
           <figure class="lg:col-span-5">
             <svg viewBox="0 0 340 210" class="w-full h-auto rounded-2xl border border-blue-200 bg-gradient-to-br from-[#0a1931] to-[#163a70] shadow-md" role="img" aria-label="ภาพจำลองข้อความ SMS ปลอมและจุดสังเกตความผิดปกติ">
-              <!-- ตัวเครื่องโทรศัพท์ -->
-              <rect x="20" y="16" width="150" height="178" rx="18" fill="#0f172a" stroke="#eab308" stroke-width="2" />
-              <rect x="30" y="32" width="130" height="146" rx="10" fill="#f8fafc" />
-              <rect x="30" y="32" width="130" height="24" rx="10" fill="#163a70" />
-              <text x="95" y="48" text-anchor="middle" font-size="9" font-weight="bold" fill="#fde047">SMS แจ้งเตือนภาษี</text>
-              <!-- กล่องข้อความ SMS ปลอม -->
-              <rect x="38" y="66" width="114" height="72" rx="8" fill="#fff1f2" stroke="#f43f5e" stroke-width="1.2" />
-              <text x="45" y="81" font-size="8.5" font-weight="bold" fill="#9f1239">ด่วน! มีภาษีค้างชำระ</text>
-              <text x="45" y="94" font-size="7.8" fill="#334155">โปรดชำระภายใน 24 ชม.</text>
-              <text x="45" y="108" font-size="8" font-weight="bold" fill="#1d4ed8" text-decoration="underline">www.rd-go-th.com</text>
-              <rect x="45" y="116" width="84" height="15" rx="4" fill="#e11d48" />
-              <text x="87" y="126.5" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#ffffff">ลิงก์ปลอม (.com)</text>
-              <!-- กล่องคำอธิบายจุดสังเกต -->
-              <rect x="184" y="28" width="140" height="62" rx="12" fill="#ffffff" fill-opacity="0.96" stroke="#eab308" stroke-width="1.5" />
-              <text x="194" y="47" font-size="10" font-weight="bold" fill="#0a1931">1. โดเมนไม่ถูกต้อง</text>
-              <text x="194" y="62" font-size="8.5" fill="#475569">ใช้ rd-go-th.com แทน</text>
-              <text x="194" y="75" font-size="8.5" font-weight="bold" fill="#1d4ed8">rd.go.th ของจริง</text>
-              <rect x="184" y="108" width="140" height="62" rx="12" fill="#ffffff" fill-opacity="0.96" stroke="#60a5fa" stroke-width="1.5" />
-              <text x="194" y="127" font-size="10" font-weight="bold" fill="#0a1931">2. เร่งรัดให้ตกใจ</text>
-              <text x="194" y="142" font-size="8.5" fill="#475569">บังคับกดภายใน 24 ชม.</text>
-              <text x="194" y="155" font-size="8.5" font-weight="bold" fill="#b45309">เพื่อไม่ให้ทันตรวจสอบ</text>
+              <rect x="24" y="18" width="136" height="174" rx="18" fill="#071226" stroke="#facc15" stroke-width="2" />
+              <rect x="34" y="34" width="116" height="140" rx="10" fill="#f8fafc" />
+              <rect x="42" y="44" width="100" height="22" rx="6" fill="#0a1931" />
+              <text x="92" y="59" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#fde047">SMS แจ้งเตือนภาษี</text>
+              <rect x="42" y="74" width="100" height="58" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1" />
+              <text x="48" y="90" font-size="8.5" fill="#1e293b">คุณมีภาษีค้างชำระ</text>
+              <text x="48" y="103" font-size="8.5" fill="#1e293b">โปรดชำระใน 24 ชม.</text>
+              <text x="48" y="118" font-size="8" font-weight="bold" fill="#dc2626">www.rd-go-th.com</text>
+              <rect x="52" y="142" width="80" height="22" rx="11" fill="#dc2626" />
+              <text x="92" y="156" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#ffffff">อันตราย! ห้ามกด</text>
+
+              <rect x="176" y="32" width="144" height="62" rx="12" fill="#ffffff" stroke="#facc15" stroke-width="1.8" />
+              <text x="186" y="52" font-size="10" font-weight="bold" fill="#0a1931">1. โดเมนปลอม</text>
+              <text x="186" y="67" font-size="8.5" fill="#475569">ใช้ .com แทน .go.th</text>
+              <text x="186" y="81" font-size="8.5" font-weight="bold" fill="#dc2626">หน่วยงานรัฐไม่ส่งลิงก์</text>
+
+              <rect x="176" y="112" width="144" height="62" rx="12" fill="#ffffff" stroke="#60a5fa" stroke-width="1.8" />
+              <text x="186" y="132" font-size="10" font-weight="bold" fill="#0a1931">2. เร่งรัดให้ตกใจ</text>
+              <text x="186" y="147" font-size="8.5" fill="#475569">บังคับกดภายใน 24 ชม.</text>
+              <text x="186" y="161" font-size="8.5" font-weight="bold" fill="#b45309">เพื่อไม่ให้ทันตรวจสอบ</text>
             </svg>
-            <figcaption class="text-xs text-slate-500 mt-2 text-center">
-              ภาพประกอบ: จำลองลักษณะข้อความ SMS ปลอมและจุดสังเกตความผิดปกติ 2 จุด
+            <figcaption class="text-xs text-subtle text-slate-500 mt-2 text-center">
+              ภาพประกอบ: จำลองลักษณะข้อความ SMS ปลอมและจุดสังเกตความผิดปกติ 2 จุด (SVG)
             </figcaption>
           </figure>
 
           <div class="lg:col-span-7 space-y-4">
-            <span class="inline-block text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 px-3 py-1 rounded-full">เหตุการณ์จำลอง (ข้อมูลสมมติทั้งหมด)</span>
-            <h2 class="text-xl font-extrabold text-[#0a1931]">บริบทของเหตุการณ์และผู้เกี่ยวข้อง</h2>
-            <p class="text-sm text-slate-700 leading-relaxed bg-blue-50/60 p-4 rounded-xl border-l-4 border-amber-500">
+            <span class="inline-block text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-full">เหตุการณ์จำลอง (ข้อมูลสมมติทั้งหมด)</span>
+            <h2 class="text-xl font-extrabold text-ink text-[#0a1931]">บริบทของเหตุการณ์และผู้เกี่ยวข้อง</h2>
+            <p class="surface-soft text-sm text-muted text-slate-700 leading-relaxed bg-blue-50/60 p-4 rounded-xl border-l-4 border-amber-500">
               "นายเอก (นามสมมติ) พนักงานบริษัททั่วไป ได้รับ SMS ระบุว่า <strong>'คุณมีภาษีค้างชำระ โปรดตรวจสอบและชำระภายใน 24 ชม. ผ่านลิงก์ www.rd-go-th.com'</strong> ด้วยความตกใจกลัวถูกปรับ นายเอกจึงตัดสินใจกดลิงก์ กรอกข้อมูลบัตรเครดิต และกรอกรหัส OTP ที่ได้รับเพื่อชำระเงิน 500 บาท แต่ไม่กี่นาทีต่อมา กลับมีแจ้งเตือนว่าบัตรเครดิตถูกรูดซื้อสินค้าต่างประเทศเป็นเงิน 50,000 บาท"
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-                <strong class="text-[#0a1931] block mb-1">ผู้เกี่ยวข้อง:</strong>
+              <div class="surface-soft p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <strong class="text-ink text-[#0a1931] block mb-1">ผู้เกี่ยวข้อง:</strong>
                 นายเอก (ผู้เสียหาย), มิจฉาชีพ (ผู้ส่ง SMS และสร้างเว็บปลอม), ธนาคารผู้ออกบัตรเครดิต
               </div>
-              <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
-                <strong class="text-amber-900 block mb-1">จุดตัดสินใจสำคัญ (Decision Point):</strong>
+              <div class="surface-soft p-3.5 rounded-xl bg-amber-50/70 border border-amber-200">
+                <strong class="text-ink text-amber-900 block mb-1">จุดตัดสินใจสำคัญ (Decision Point):</strong>
                 จังหวะที่ได้รับ SMS และต้องเลือกว่าจะ "รีบกดลิงก์กรอกข้อมูลทันที" หรือ "หยุดตรวจสอบกับเว็บไซต์จริงของกรมสรรพากร"
               </div>
             </div>
@@ -658,136 +732,155 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div class="cyber-card rounded-2xl p-6 border-t-4 border-t-[#163a70]">
-          <h3 class="font-extrabold text-[#0a1931] mb-2">1. มิติทางกฎหมาย</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            มิจฉาชีพมีความผิดตาม <strong>พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 14(1)</strong> นำเข้าข้อมูลอันเป็นเท็จหลอกลวงประชาชน ความผิดฐานฉ้อโกงประชาชน และการใช้บัตรอิเล็กทรอนิกส์ของผู้อื่นโดยมิชอบ
-          </p>
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 border-t-4 border-t-[#163a70]">
+          <h3 class="font-extrabold text-ink text-[#0a1931] mb-2">1. มิติทางกฎหมาย</h3>
+          <p class="text-sm text-muted text-slate-600 leading-relaxed">มิจฉาชีพมีความผิดตาม <strong>พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 14(1)</strong> นำเข้าข้อมูลอันเป็นเท็จหลอกลวงประชาชน ความผิดฐานฉ้อโกงประชาชน และการใช้บัตรอิเล็กทรอนิกส์ของผู้อื่นโดยมิชอบ</p>
         </div>
-        <div class="cyber-card rounded-2xl p-6 border-t-4 border-t-amber-500">
-          <h3 class="font-extrabold text-[#0a1931] mb-2">2. มิติทางจริยธรรม</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            มิจฉาชีพจงใจใช้ความกลัวและความไว้วางใจต่อหน่วยงานรัฐมาแสวงหาผลประโยชน์โดยมิชอบ ขณะเดียวกันผู้ให้บริการเครือข่ายควรมีความรับผิดชอบในการคัดกรองชื่อผู้ส่ง SMS แอบอ้างด้วย
-          </p>
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 border-t-4 border-t-amber-500">
+          <h3 class="font-extrabold text-ink text-[#0a1931] mb-2">2. มิติทางจริยธรรม</h3>
+          <p class="text-sm text-muted text-slate-600 leading-relaxed">มิจฉาชีพจงใจใช้ความกลัวและความไว้วางใจต่อหน่วยงานรัฐมาแสวงหาผลประโยชน์โดยมิชอบ ขณะเดียวกันผู้ให้บริการเครือข่ายควรมีความรับผิดชอบในการคัดกรองชื่อผู้ส่ง SMS แอบอ้างด้วย</p>
         </div>
-        <div class="cyber-card rounded-2xl p-6 border-t-4 border-t-rose-500">
-          <h3 class="font-extrabold text-[#0a1931] mb-2">3. มิติความปลอดภัย</h3>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            เกิดจุดพลาด 2 จุด คือ <strong>ไม่ตรวจสอบ URL</strong> (เว็บจริงคือ rd.go.th ไม่ใช่ rd-go-th.com) และ <strong>ไม่อ่านรายละเอียดข้อความ OTP</strong> ซึ่งจะระบุชื่อร้านค้าและยอดเงิน 50,000 บาทชัดเจน
-          </p>
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 border-t-4 border-t-rose-500">
+          <h3 class="font-extrabold text-ink text-[#0a1931] mb-2">3. มิติความปลอดภัย</h3>
+          <p class="text-sm text-muted text-slate-600 leading-relaxed">เกิดจุดพลาด 2 จุด คือ <strong>ไม่ตรวจสอบ URL</strong> (เว็บจริงคือ rd.go.th ไม่ใช่ rd-go-th.com) และ <strong>ไม่อ่านรายละเอียดข้อความ OTP</strong> ซึ่งจะระบุชื่อร้านค้าและยอดเงิน 50,000 บาทชัดเจน</p>
         </div>
       </div>
 
-      <div class="cyber-card rounded-2xl p-6 md:p-7">
-        <div class="p-5 rounded-2xl bg-blue-50/90 border-l-4 border-blue-700 text-sm text-slate-800 leading-relaxed">
-          <strong class="block text-[#0a1931] text-base mb-1.5">วิธีรับมือที่เสนอพร้อมเหตุผล</strong>
+      <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100">
+        <div class="surface-soft p-5 rounded-2xl bg-blue-50/80 border-l-4 border-blue-700 text-sm text-muted text-slate-800 leading-relaxed">
+          <strong class="block mb-1 text-ink text-[#0a1931]">วิธีรับมือที่เสนอพร้อมเหตุผล</strong>
           <strong>1) อายัดบัตรเครดิตทันที:</strong> โทรหาธนาคารเพื่อระงับบัตรและปฏิเสธรายการที่ไม่ได้ทำด้วยตนเอง เพื่อหยุดการรูดซ้ำ<br />
           <strong>2) เก็บหลักฐานและแจ้งความ:</strong> บันทึกภาพ SMS ลิงก์ปลอม และข้อความแจ้งเตือนยอดเงิน เพื่อแจ้งความออนไลน์ที่ thaipoliceonline.go.th และโทร 1441<br />
           <strong>3) บทเรียนป้องกันระยะยาว:</strong> ยึดหลักว่าหน่วยงานรัฐไม่ส่งลิงก์เรียกเก็บเงินผ่าน SMS หากสงสัยให้พิมพ์ชื่อเว็บไซต์ทางการด้วยตนเองหรือโทรสายตรง
         </div>
       </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 6: แบบทดสอบ (Quiz) -->
-    <!-- =================================================================== -->
-    <section id="page-quiz" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
-        <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 05 · Interactive Quiz</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">แบบทดสอบวัดระดับภูมิคุ้มกัน (5 ข้อ)</h1>
-        <p class="text-blue-100/90 text-sm md:text-base mt-2">ทำแบบทดสอบได้ทันทีโดยไม่ต้องกรอกข้อมูลส่วนตัว ครอบคลุมทั้ง 3 มิติและสถานการณ์จำลอง พร้อมเฉลยอธิบายรายข้อ</p>
-      </div>
+      <!-- แบบทดสอบท้ายหัวข้อ: กรณีศึกษา -->
+      <div id="topic-quiz-casestudy"></div>
 
-      <!-- กล่องแสดงผลคะแนนเมื่อส่งคำตอบแล้ว -->
-      <div id="quiz-result-banner" class="hidden rounded-3xl bg-gradient-to-r from-[#0a1931] via-[#163a70] to-[#1e40af] p-6 md:p-8 text-white shadow-xl border border-amber-400/50">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Assessment Result</span>
-            <h2 class="text-3xl md:text-4xl font-extrabold mt-1">
-              ได้คะแนน <span id="quiz-score-num" class="text-amber-300">0</span> / 5 คะแนน
-            </h2>
-            <p id="quiz-score-feedback" class="text-sm text-blue-100 mt-1.5"></p>
-          </div>
-          <button type="button" onclick="resetQuiz()" class="px-5 py-3 bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-[#0a1931] font-extrabold text-sm rounded-xl shadow-md transition-all cursor-pointer shrink-0">
-            ทำแบบทดสอบอีกครั้ง
-          </button>
-        </div>
-      </div>
-
-      <!-- รายการคำถามจะถูกสร้างด้วย JavaScript -->
-      <div id="quiz-questions-list" class="space-y-4"></div>
-
-      <!-- ข้อความแจ้งเตือนและปุ่มส่งคำตอบ -->
-      <div id="quiz-submit-area" class="flex flex-col items-center gap-3 pt-2">
-        <div id="quiz-warning" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl">
-          กรุณาตอบคำถามให้ครบทั้ง 5 ข้อก่อนกดส่งคำตอบครับ
-        </div>
-        <button type="button" onclick="submitQuiz()" class="px-9 py-3.5 bg-gradient-to-r from-[#0a1931] via-[#163a70] to-[#1e40af] hover:from-[#10254a] hover:to-[#1d4ed8] text-amber-300 font-extrabold rounded-xl border border-amber-400/50 shadow-lg transition-all duration-300 hover:-translate-y-0.5 cursor-pointer">
-          ส่งคำตอบและตรวจคะแนน
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('security')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: ความปลอดภัย</span>
+        </button>
+        <button type="button" onclick="navigateTo('quiz')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: แบบทดสอบรวม</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
         </button>
       </div>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- หน้า 7: แหล่งอ้างอิงและผู้จัดทำ (References and Credits) -->
-    <!-- =================================================================== -->
-    <section id="page-references" class="page-section space-y-6">
-      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/30">
+    <!-- ==================== หน้า 6: แบบทดสอบ (Quiz) ==================== -->
+    <section id="page-quiz" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
+        <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 05 · Interactive Quiz</span>
+        <h1 class="text-2xl md:text-4xl font-extrabold">แบบทดสอบวัดระดับภูมิคุ้มกัน (5 ข้อ)</h1>
+        <p class="text-blue-100/90 text-sm md:text-base mt-2">ทำแบบทดสอบได้ทันทีโดยไม่ต้องกรอกข้อมูลส่วนตัว ครอบคลุมทั้ง 3 มิติและสถานการณ์จำลอง พร้อมเฉลยอธิบายรายข้อ</p>
+      </div>
+
+      <!-- แสดงผลคะแนนเมื่อกดส่งคำตอบ -->
+      <div id="quiz-result-banner" class="hidden rounded-3xl bg-gradient-to-r from-[#0a1931] via-[#163a70] to-[#1e40af] p-6 md:p-8 text-white shadow-xl border border-amber-400/50"></div>
+
+      <!-- รายการคำถาม 5 ข้อ -->
+      <div id="quiz-container" class="space-y-4"></div>
+
+      <!-- ข้อความแจ้งเตือนและปุ่มส่งคำตอบ -->
+      <div id="quiz-actions" class="flex flex-col items-center gap-3 pt-2">
+        <div id="quiz-warning" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl"></div>
+        <button type="button" onclick="submitMainQuiz()" class="px-9 py-3.5 bg-gradient-to-r from-[#0a1931] via-[#163a70] to-[#1e40af] text-amber-300 font-extrabold rounded-xl border border-amber-400/50 shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer">
+          ส่งคำตอบและตรวจคะแนน
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('casestudy')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: กรณีศึกษา</span>
+        </button>
+        <button type="button" onclick="navigateTo('references')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>หน้าถัดไป: แหล่งอ้างอิงและผู้จัดทำ</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== หน้า 7: แหล่งอ้างอิงและผู้จัดทำ (References & Credits) ==================== -->
+    <section id="page-references" class="page-section hidden space-y-6 page-animate">
+      <div class="rounded-3xl bg-gradient-to-r from-[#08142b] via-[#102a5c] to-[#1a3e85] p-7 md:p-9 text-white shadow-xl border border-amber-400/35">
         <span class="inline-block text-xs font-bold tracking-wider uppercase text-amber-300 bg-amber-400/15 border border-amber-400/30 px-3.5 py-1 rounded-full mb-3">Module 06 · References &amp; Credits</span>
-        <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">แหล่งอ้างอิงและผู้จัดทำโครงงาน</h1>
+        <h1 class="text-2xl md:text-4xl font-extrabold">แหล่งอ้างอิงและผู้จัดทำโครงงาน</h1>
         <p class="text-blue-100/90 text-sm md:text-base mt-2">รายการแหล่งข้อมูลทางการที่ตรวจสอบได้ เครดิตสื่อประกอบ และข้อมูลผู้จัดทำรายวิชา DBT467</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="cyber-card rounded-2xl p-6 md:p-7 lg:col-span-7 space-y-4">
-          <h3 class="text-lg font-extrabold text-[#0a1931] border-b border-blue-100 pb-3">แหล่งอ้างอิงทางวิชาการและหน่วยงานทางการ</h3>
+        <div class="lg:col-span-7 cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 space-y-4">
+          <h2 class="text-lg font-extrabold text-ink text-[#0a1931] border-b border-blue-100 dark-divider pb-3">แหล่งอ้างอิงทางวิชาการและหน่วยงานทางการ</h2>
           <ul class="space-y-3 text-sm">
-            <li class="p-4 rounded-xl bg-blue-50/50 border border-blue-100">
-              <div class="font-bold text-[#0a1931]">1. กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (MDES)</div>
-              <div class="text-slate-600 text-xs mt-1 leading-relaxed">พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560 และ พ.ร.ก. ปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566</div>
-              <a href="https://www.mdes.go.th" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-800 hover:text-amber-600 underline mt-2">https://www.mdes.go.th &nearr;</a>
+            <li class="surface-soft p-4 rounded-xl bg-blue-50/40 border border-blue-100">
+              <div class="font-bold text-ink text-[#0a1931]">1. กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม (MDES)</div>
+              <div class="text-muted text-slate-600 text-xs mt-1">พระราชบัญญัติว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ (ฉบับที่ 2) พ.ศ. 2560 และ พ.ร.ก. ปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566</div>
+              <a href="https://www.mdes.go.th" target="_blank" rel="noopener noreferrer" class="ref-link inline-block text-xs font-bold text-blue-800 hover:text-amber-600 mt-2">https://www.mdes.go.th ↗</a>
             </li>
-            <li class="p-4 rounded-xl bg-blue-50/50 border border-blue-100">
-              <div class="font-bold text-[#0a1931]">2. สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)</div>
-              <div class="text-slate-600 text-xs mt-1 leading-relaxed">รายงานสถานการณ์ภัยคุกคามทางไซเบอร์และแนวทางป้องกันการหลอกลวงออนไลน์</div>
-              <a href="https://www.etda.or.th" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-800 hover:text-amber-600 underline mt-2">https://www.etda.or.th &nearr;</a>
+            <li class="surface-soft p-4 rounded-xl bg-blue-50/40 border border-blue-100">
+              <div class="font-bold text-ink text-[#0a1931]">2. สำนักงานพัฒนาธุรกรรมทางอิเล็กทรอนิกส์ (ETDA)</div>
+              <div class="text-muted text-slate-600 text-xs mt-1">รายงานสถานการณ์ภัยคุกคามทางไซเบอร์และแนวทางป้องกันการหลอกลวงออนไลน์</div>
+              <a href="https://www.etda.or.th" target="_blank" rel="noopener noreferrer" class="ref-link inline-block text-xs font-bold text-blue-800 hover:text-amber-600 mt-2">https://www.etda.or.th ↗</a>
             </li>
-            <li class="p-4 rounded-xl bg-blue-50/50 border border-blue-100">
-              <div class="font-bold text-[#0a1931]">3. กองบัญชาการตำรวจสืบสวนสอบสวนอาชญากรรมทางเทคโนโลยี (บช.สอท.)</div>
-              <div class="text-slate-600 text-xs mt-1 leading-relaxed">ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC 1441) และระบบรับแจ้งความออนไลน์</div>
-              <a href="https://thaipoliceonline.go.th" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-800 hover:text-amber-600 underline mt-2">https://thaipoliceonline.go.th &nearr;</a>
+            <li class="surface-soft p-4 rounded-xl bg-blue-50/40 border border-blue-100">
+              <div class="font-bold text-ink text-[#0a1931]">3. กองบัญชาการตำรวจสืบสวนสอบสวนอาชญากรรมทางเทคโนโลยี (บช.สอท.)</div>
+              <div class="text-muted text-slate-600 text-xs mt-1">ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC 1441) และระบบรับแจ้งความออนไลน์</div>
+              <a href="https://thaipoliceonline.go.th" target="_blank" rel="noopener noreferrer" class="ref-link inline-block text-xs font-bold text-blue-800 hover:text-amber-600 mt-2">https://thaipoliceonline.go.th ↗</a>
             </li>
-            <li class="p-4 rounded-xl bg-blue-50/50 border border-blue-100">
-              <div class="font-bold text-[#0a1931]">4. ธนาคารแห่งประเทศไทย (BOT)</div>
-              <div class="text-slate-600 text-xs mt-1 leading-relaxed">คู่มือรู้ทันภัยทางการเงินและการป้องกันแอปพลิเคชันดูดเงิน</div>
-              <a href="https://www.bot.or.th" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-blue-800 hover:text-amber-600 underline mt-2">https://www.bot.or.th &nearr;</a>
+            <li class="surface-soft p-4 rounded-xl bg-blue-50/40 border border-blue-100">
+              <div class="font-bold text-ink text-[#0a1931]">4. ธนาคารแห่งประเทศไทย (BOT)</div>
+              <div class="text-muted text-slate-600 text-xs mt-1">คู่มือรู้ทันภัยทางการเงินและการป้องกันแอปพลิเคชันดูดเงิน</div>
+              <a href="https://www.bot.or.th" target="_blank" rel="noopener noreferrer" class="ref-link inline-block text-xs font-bold text-blue-800 hover:text-amber-600 mt-2">https://www.bot.or.th ↗</a>
             </li>
           </ul>
 
           <div class="pt-2">
-            <h4 class="text-sm font-extrabold text-[#0a1931] mb-1">เครดิตสื่อและการคุ้มครองข้อมูลส่วนบุคคล</h4>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              • โลโก้และภาพประกอบทั้งหมดในเว็บไซต์สร้างขึ้นเองด้วยเวกเตอร์ SVG ที่ไม่ติดลิขสิทธิ์<br />
+            <h3 class="text-sm font-extrabold text-ink text-[#0a1931] mb-1">เครดิตสื่อและการคุ้มครองข้อมูลส่วนบุคคล</h3>
+            <p class="text-xs text-muted text-slate-600 leading-relaxed">
+              • โลโก้และภาพประกอบทั้งหมดในเว็บไซต์สร้างขึ้นเองด้วยเวกเตอร์ SVG<br />
               • ข้อมูลในกรณีศึกษาและแบบทดสอบเป็นข้อมูลสมมติทั้งหมด ไม่ใช้ข้อมูลส่วนบุคคลจริง และไม่เก็บข้อมูลระบุตัวตนของผู้ทำแบบทดสอบ
             </p>
           </div>
         </div>
 
-        <!-- การ์ดผู้จัดทำโทนน้ำเงิน-ทองเมทัลลิก -->
+        <!-- การ์ดผู้จัดทำ พร้อมรูปประจำตัวขนาดเล็ก -->
         <div class="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#071226] via-[#0e2654] to-[#1a3f8a] p-7 text-white border border-amber-400/50 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-amber-400/15 blur-2xl pointer-events-none"></div>
           <div class="relative z-10 text-center space-y-4">
-            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-amber-300 via-amber-400 to-yellow-600 p-0.5 mx-auto shadow-lg">
-              <div class="w-full h-full rounded-2xl bg-[#0a1931] flex items-center justify-center text-2xl font-extrabold text-amber-300">
-                ธม
+            <!-- รูปผู้จัดทำขนาดเล็ก (w-24 h-24) พร้อมปุ่มกล้องเล็กๆ สำหรับเลือกรูป -->
+            <div class="relative w-24 h-24 mx-auto">
+              <div class="w-24 h-24 rounded-full p-0.5 bg-gradient-to-br from-amber-300 via-amber-400 to-yellow-600 shadow-lg overflow-hidden">
+                <img
+                  id="creator-avatar-img"
+                  src="CA45C0FA-3103-4842-AC3B-2ACA3349A874.jpg"
+                  alt="รูปประจำตัว นางสาว ธีรนันท์ ม้าสุวรรณ"
+                  class="w-full h-full rounded-full object-cover object-top bg-[#0a1931]"
+                  onerror="this.classList.add('hidden'); document.getElementById('creator-avatar-fallback').classList.remove('hidden');"
+                />
+                <div id="creator-avatar-fallback" class="hidden w-full h-full rounded-full bg-[#0a1931] flex items-center justify-center text-2xl font-extrabold text-amber-300">
+                  ธม
+                </div>
               </div>
+              <label for="creator-photo-input" title="เปลี่ยนรูปประจำตัว" class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-amber-400 hover:bg-amber-300 text-[#0a1931] flex items-center justify-center shadow-md cursor-pointer border-2 border-[#0a1931] transition-transform hover:scale-110">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h2l1.5-2h7L17 7h2a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                  <circle cx="12" cy="13" r="3"></circle>
+                </svg>
+              </label>
+              <input id="creator-photo-input" type="file" accept="image/*" class="hidden" onchange="handleCreatorPhotoUpload(event)" />
             </div>
+
             <div>
               <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#0a1931] bg-amber-300 px-3 py-1 rounded-full mb-2">Project Creator</span>
               <h3 class="text-xl font-extrabold text-white">นางสาว ธีรนันท์ ม้าสุวรรณ</h3>
               <p class="text-sm font-semibold text-amber-300 mt-1">รหัสนักศึกษา 681202827</p>
             </div>
 
-            <div class="bg-white/10 rounded-2xl p-4 text-left space-y-2.5 text-xs text-blue-50 border border-white/15">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-left space-y-2.5 text-xs text-blue-50 border border-white/15">
               <div>
                 <span class="text-amber-300 font-bold block">รายวิชา:</span>
                 <span>DBT467 กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล</span>
@@ -796,40 +889,213 @@
                 <span class="text-amber-300 font-bold block">หัวข้อโครงงาน:</span>
                 <span>ภัยคุกคามทางไซเบอร์และการหลอกลวงทางการเงิน</span>
               </div>
-              <div>
-                <span class="text-amber-300 font-bold block">เทคโนโลยีที่ใช้:</span>
-                <span>HTML5, Tailwind CSS, JavaScript และ SVG Vector</span>
-              </div>
             </div>
           </div>
 
           <div class="relative z-10 mt-6 pt-4 border-t border-white/15 text-center text-[11px] text-blue-200">
-            AEGIS CYBER PORTAL · จัดทำเพื่อการศึกษาในรายวิชา DBT467
+            AEGIS CYBER PORTAL · HTML / Tailwind CSS / JavaScript
           </div>
         </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button type="button" onclick="navigateTo('quiz')" class="surface-box inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white border border-blue-200 text-ink text-[#0a1931] font-bold text-sm hover:border-amber-400 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 17l-5-5m0 0l5-5m-5 5h12"></path></svg>
+          <span>หน้าก่อนหน้า: แบบทดสอบรวม</span>
+        </button>
+        <button type="button" onclick="navigateTo('home')" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-sm border border-amber-400/50 shadow-md hover:-translate-y-0.5 transition-all cursor-pointer">
+          <span>กลับสู่หน้าแรก</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h14V10"></path></svg>
+        </button>
       </div>
     </section>
   </main>
 
-  <!-- ==================== ส่วนท้ายเว็บ (Footer) ==================== -->
-  <footer class="mt-auto bg-[#071226] text-blue-200 border-t border-amber-400/30">
+  <!-- ==================== Footer ==================== -->
+  <footer class="mt-8 bg-[#07142b] text-blue-100 border-t border-amber-400/30">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-      <div>
-        <strong class="text-white">AEGIS <span class="text-amber-400">CYBER</span></strong> · โครงงานเผยแพร่ความรู้รายวิชา DBT467
+      <div class="font-semibold">
+        <span class="text-amber-300 font-bold">AEGIS CYBER</span> · รายวิชา DBT467 กฎหมาย จริยธรรมและการจัดการความปลอดภัยของข้อมูลทางดิจิทัล
       </div>
-      <div class="text-blue-200/90">
-        ผู้จัดทำ: <strong class="text-amber-300">นางสาว ธีรนันท์ ม้าสุวรรณ</strong> (รหัสนักศึกษา 681202827)
+      <div class="text-blue-200">
+        ผู้จัดทำ: นางสาว ธีรนันท์ ม้าสุวรรณ (รหัส 681202827)
       </div>
     </div>
   </footer>
 
-  <!-- ==================== JavaScript ควบคุมการนำทาง 7 หน้า และระบบแบบทดสอบ ==================== -->
+  <!-- ==================== Modal 1: โหมดค้นหา (Search Modal) ==================== -->
+  <div id="search-modal" class="hidden fixed inset-0 z-[60] bg-[#040b18]/75 backdrop-blur-sm flex items-start justify-center p-4 pt-16 sm:pt-24" onclick="if(event.target === this) closeSearchModal()">
+    <div class="modal-panel w-full max-w-2xl bg-white rounded-3xl border border-amber-400/50 shadow-2xl overflow-hidden">
+      <div class="dark-divider p-4 sm:p-5 border-b border-slate-200 flex items-center gap-3">
+        <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          oninput="performSearch(this.value)"
+          placeholder="พิมพ์คำค้นหา เช่น บัญชีม้า, 1441, 2FA, Phishing, สรรพากร, จริยธรรม..."
+          class="search-input flex-1 text-sm sm:text-base bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-400"
+        />
+        <button type="button" onclick="closeSearchModal()" class="p-2 rounded-xl text-slate-400 hover:text-rose-500 font-bold cursor-pointer" aria-label="ปิดหน้าต่างค้นหา">✕</button>
+      </div>
+      <div id="search-results" class="p-4 sm:p-5 max-h-80 overflow-y-auto space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- ==================== Modal 2: แบบทดสอบก่อนเรียน 5 ข้อ (Pre-test Modal) ==================== -->
+  <div id="pretest-modal" class="hidden fixed inset-0 z-[60] bg-[#040b18]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5" onclick="if(event.target === this) closePretestModal()">
+    <div class="modal-panel w-full max-w-3xl max-h-[90vh] bg-white rounded-3xl border border-amber-400/60 shadow-2xl flex flex-col overflow-hidden">
+      <div class="bg-gradient-to-r from-[#071226] via-[#0e2654] to-[#1a3f8a] p-5 text-white flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300">Pre-Test · 5 Questions</span>
+          <h2 class="text-lg sm:text-xl font-extrabold">แบบทดสอบก่อนเรียน (วัดความรู้เบื้องต้น)</h2>
+        </div>
+        <button type="button" onclick="closePretestModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <div id="pretest-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1"></div>
+      <div id="pretest-footer" class="dark-divider p-4 sm:p-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button type="button" onclick="skipPretestToLesson()" class="text-xs sm:text-sm font-semibold text-subtle text-slate-500 hover:text-blue-600 underline cursor-pointer">
+          ข้ามไปเข้าสู่บทเรียนเลย
+        </button>
+        <div id="pretest-action-btns" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JavaScript ควบคุมการทำงานทั้งหมด ==================== -->
   <script>
-    // รายการหน้าทั้งหมด 7 หน้าบังคับ
+    // รายชื่อหน้าบังคับทั้ง 7 หน้า
     const VALID_PAGES = ['home', 'law', 'ethics', 'security', 'casestudy', 'quiz', 'references'];
 
-    // ชุดคำถามแบบทดสอบ 5 ข้อ ครอบคลุม 3 มิติ + กรณีศึกษา
-    const QUIZ_QUESTIONS = [
+    // ระดับขนาดตัวอักษร (100%, 112%, 125%)
+    const FONT_LEVELS = [
+      { size: '16px', label: 'ก+' },
+      { size: '18px', label: 'ก++' },
+      { size: '20px', label: 'ก' }
+    ];
+    let currentFontLevel = 0;
+
+    // ข้อมูลดัชนีสำหรับการค้นหาทุกหน้า
+    const SEARCH_INDEX = [
+      { page: 'home', title: 'หน้าแรก (Home)', desc: 'ภาพรวมภัยคุกคามทางไซเบอร์ สถิติความเสียหาย กลุ่มเป้าหมาย และ 3 มิติความรู้', keywords: 'หน้าแรก สถิติ ความเสียหาย กลุ่มเป้าหมาย 1441 aoc ภูมิคุ้มกัน' },
+      { page: 'law', title: 'กฎหมายดิจิทัล (Digital Law)', desc: 'พ.ร.บ. คอมพิวเตอร์ฯ มาตรา 14(1) และ พ.ร.ก. ปราบปรามอาชญากรรมทางเทคโนโลยี บัญชีม้า ซิมม้า', keywords: 'กฎหมาย พรบ คอมพิวเตอร์ พรก บัญชีม้า ซิมม้า มาตรา 14 72 ชั่วโมง อายัด 1441 แจ้งความ' },
+      { page: 'ethics', title: 'จริยธรรมดิจิทัล (Digital Ethics)', desc: 'ประเด็น AI สแกนข้อความแชท เปรียบเทียบ End-to-End Encryption และสิทธิความเป็นส่วนตัว', keywords: 'จริยธรรม privacy ความเป็นส่วนตัว ai สแกนข้อความ end-to-end แชท pdpa gdpr' },
+      { page: 'security', title: 'ความปลอดภัยดิจิทัล (Digital Security)', desc: 'ความเสี่ยง Phishing SMS ปลอม แอปดูดเงิน APK มาตรการ 2FA และแผนรับมือ 4 ขั้นตอน', keywords: 'ความปลอดภัย phishing sms ปลอม แอปดูดเงิน apk 2fa accessibility โหมดเครื่องบิน รับมือ' },
+      { page: 'casestudy', title: 'กรณีศึกษา (Case Study)', desc: 'เหตุการณ์จำลอง SMS ปลอมอ้างกรมสรรพากร rd-go-th.com วิเคราะห์ครบ 3 มิติ', keywords: 'กรณีศึกษา สรรพากร ภาษี sms ปลอม นายเอก rd.go.th บัตรเครดิต otp' },
+      { page: 'quiz', title: 'แบบทดสอบรวม (Quiz 5 ข้อ)', desc: 'แบบทดสอบวัดระดับภูมิคุ้มกัน 5 ข้อ ครอบคลุม 3 มิติและสถานการณ์จำลอง พร้อมเฉลย', keywords: 'แบบทดสอบ quiz คะแนน เฉลย วัดความรู้' },
+      { page: 'references', title: 'แหล่งอ้างอิงและผู้จัดทำ', desc: 'อ้างอิง MDES ETDA บช.สอท. BOT และข้อมูลผู้จัดทำ นางสาว ธีรนันท์ ม้าสุวรรณ 681202827', keywords: 'อ้างอิง ผู้จัดทำ ธีรนันท์ ม้าสุวรรณ 681202827 mdes etda bot เครดิต' }
+    ];
+
+    // คำถามแบบทดสอบก่อนเรียน 5 ข้อ (Pre-test)
+    const PRETEST_QUESTIONS = [
+      {
+        q: '1. หากได้รับ SMS แนบลิงก์แจ้งว่า "บัญชีธนาคารกำลังจะถูกระงับ ให้รีบกดยืนยันตัวตน" คุณควรทำอย่างไร?',
+        choices: ['รีบกดลิงก์ทันทีเพื่อไม่ให้บัญชีถูกปิด', 'ไม่กดลิงก์ และตรวจสอบผ่านแอปธนาคารทางการโดยตรง', 'ส่งต่อลิงก์ให้เพื่อนช่วยกดดูให้'],
+        ans: 1,
+        exp: 'ธนาคารและหน่วยงานรัฐไม่มีนโยบายส่ง SMS แนบลิงก์ให้กรอกข้อมูลส่วนตัว จึงไม่ควรกดลิงก์เด็ดขาด'
+      },
+      {
+        q: '2. การยินยอมเปิดบัญชีธนาคารให้ผู้อื่นนำไปใช้ (บัญชีม้า) มีความผิดทางกฎหมายหรือไม่?',
+        choices: ['ไม่ผิด หากไม่รู้ว่าเขาเอาไปทำอะไร', 'มีความผิดตาม พ.ร.ก. อาชญากรรมทางเทคโนโลยีฯ โทษจำคุกสูงสุด 3 ปี', 'ผิดแค่ปรับเล็กน้อย ไม่มีโทษจำคุก'],
+        ans: 1,
+        exp: 'มาตรา 9 พ.ร.ก. ป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 กำหนดโทษจำคุกไม่เกิน 3 ปี หรือปรับไม่เกิน 300,000 บาท'
+      },
+      {
+        q: '3. ชื่อโดเมนเว็บไซต์ทางการของหน่วยงานราชการไทยควรลงท้ายด้วยอะไร?',
+        choices: ['.go.th', '.com', '.vip'],
+        ans: 0,
+        exp: 'หน่วยงานราชการไทยใช้โดเมน .go.th เท่านั้น เช่น rd.go.th หรือ thaipoliceonline.go.th'
+      },
+      {
+        q: '4. สายด่วนศูนย์ AOC สำหรับแจ้งอายัดบัญชีม้าได้ตลอด 24 ชั่วโมงคือหมายเลขใด?',
+        choices: ['191', '1441', '1112'],
+        ans: 1,
+        exp: 'โทร 1441 ศูนย์ปฏิบัติการแก้ไขปัญหาอาชญากรรมออนไลน์ (AOC) เพื่อระงับบัญชีต้องสงสัยทันที'
+      },
+      {
+        q: '5. ข้อใดคือการป้องกันบัญชีออนไลน์ที่ดีที่สุดแม้ว่ารหัสผ่านหลักจะรั่วไหล?',
+        choices: ['ตั้งรหัสผ่านเป็นวันเกิดตัวเอง', 'เปิดใช้งานการยืนยันตัวตน 2 ขั้นตอน (2FA)', 'จดรหัสผ่านแปะไว้หลังโทรศัพท์'],
+        ans: 1,
+        exp: 'การเปิด 2FA ช่วยเพิ่มเกราะป้องกันอีกชั้น ทำให้แฮกเกอร์ไม่สามารถเข้าสู่ระบบได้หากไม่มีรหัสยืนยันชั้นที่สอง'
+      }
+    ];
+
+    // คำถามแบบทดสอบท้ายทุกหัวข้อ (Topic Mini-Quizzes)
+    const TOPIC_QUIZZES = {
+      law: {
+        title: 'แบบทดสอบวัดความรู้ท้ายบท: กฎหมายดิจิทัล (2 ข้อ)',
+        questions: [
+          {
+            q: '1. การนำเข้าข้อมูลอันเป็นเท็จสู่ระบบคอมพิวเตอร์เพื่อหลอกลวงประชาชน มีความผิดตามมาตราใดของ พ.ร.บ. คอมพิวเตอร์ฯ?',
+            choices: ['มาตรา 14 (1)', 'มาตรา 1', 'ไม่มีความผิดทางอาญา'],
+            ans: 0,
+            exp: 'มาตรา 14(1) กำหนดความผิดฐานนำเข้าข้อมูลบิดเบือน ปลอม หรือเท็จที่อาจก่อความเสียหายแก่ประชาชน โทษจำคุกสูงสุด 5 ปี'
+          },
+          {
+            q: '2. เมื่อผู้เสียหายโทรแจ้งอายัดบัญชีต้องสงสัยตาม พ.ร.ก. อาชญากรรมทางเทคโนโลยีฯ ธนาคารสามารถระงับธุรกรรมชั่วคราวได้ทันทีเป็นเวลากี่ชั่วโมง?',
+            choices: ['12 ชั่วโมง', '72 ชั่วโมง', '30 วัน'],
+            ans: 1,
+            exp: 'ธนาคารสามารถระงับธุรกรรมชั่วคราวได้ทันที 72 ชั่วโมง เพื่อให้ผู้เสียหายนำหลักฐานไปแจ้งความดำเนินคดีต่อ'
+          }
+        ]
+      },
+      ethics: {
+        title: 'แบบทดสอบวัดความรู้ท้ายบท: จริยธรรมดิจิทัล (2 ข้อ)',
+        questions: [
+          {
+            q: '1. การเข้ารหัสข้อความแบบ End-to-End Encryption ช่วยคุ้มครองสิทธิใดของผู้ใช้งานมากที่สุด?',
+            choices: ['สิทธิความเป็นส่วนตัวในการสื่อสาร (Privacy)', 'สิทธิการลดราคาสินค้า', 'สิทธิการใช้อินเทอร์เน็ตฟรี'],
+            ans: 0,
+            exp: 'End-to-End Encryption ทำให้มีเพียงผู้ส่งและผู้รับที่อ่านข้อความได้ ป้องกันการดักอ่านจากบุคคลที่สามและเซิร์ฟเวอร์'
+          },
+          {
+            q: '2. แนวทางใดช่วยสร้างสมดุลระหว่าง "ความปลอดภัย" และ "ความเป็นส่วนตัว" ได้ดีที่สุด?',
+            choices: ['บังคับให้พนักงานอ่านแชทผู้ใช้ทุกคน', 'ใช้การเข้ารหัส End-to-End ควบคู่กับระบบเตือนลิงก์เสี่ยงฝั่งอุปกรณ์', 'ปิดระบบแจ้งเตือนและไม่ให้ผู้ใช้รายงานมิจฉาชีพ'],
+            ans: 1,
+            exp: 'หลัก Privacy by Design ช่วยให้ผู้ใช้ปลอดภัยจากลิงก์อันตรายโดยไม่ละเมิดเนื้อหาการสนทนาส่วนตัว'
+          }
+        ]
+      },
+      security: {
+        title: 'แบบทดสอบวัดความรู้ท้ายบท: ความปลอดภัยดิจิทัล (2 ข้อ)',
+        questions: [
+          {
+            q: '1. สิทธิ์ใดบนสมาร์ตโฟนที่แอปพลิเคชันดูดเงินมักหลอกให้เหยื่อกดอนุญาตเพื่อควบคุมหน้าจอระยะไกล?',
+            choices: ['Accessibility Service (การช่วยเหลือพิเศษ)', 'การตั้งค่าความสว่างหน้าจอ', 'การเปลี่ยนเสียงเรียกเข้า'],
+            ans: 0,
+            exp: 'มิจฉาชีพหลอกให้เปิดสิทธิ์ Accessibility Service เพื่อแอบกดโอนเงินและอ่านรหัสผ่านบนหน้าจอของเหยื่อ'
+          },
+          {
+            q: '2. ขั้นตอนแรกสุด (Step 1) เมื่อสงสัยว่าเครื่องติดแอปดูดเงินคืออะไร?',
+            choices: ['เปิดโหมดเครื่องบิน / ปิด Wi-Fi เพื่อตัดอินเทอร์เน็ตทันที', 'รีบโอนเงินออกผ่านเครื่องเดิม', 'ปิดหน้าจอแล้ววางทิ้งไว้'],
+            ans: 0,
+            exp: 'การตัดการเชื่อมต่ออินเทอร์เน็ตทันทีจะหยุดคำสั่งควบคุมเครื่องจากระยะไกลของมิจฉาชีพได้ทันที'
+          }
+        ]
+      },
+      casestudy: {
+        title: 'แบบทดสอบวัดความรู้ท้ายบท: กรณีศึกษา (2 ข้อ)',
+        questions: [
+          {
+            q: '1. จากกรณีศึกษานายเอก จุดสังเกตใดที่บ่งชี้ชัดว่าลิงก์ www.rd-go-th.com เป็นของปลอม?',
+            choices: ['ใช้โดเมน .com แทนที่จะเป็น .go.th ของหน่วยงานรัฐ', 'มีตัวอักษรภาษาอังกฤษ', 'ส่งมาในเวลากลางวัน'],
+            ans: 0,
+            exp: 'เว็บไซต์จริงของกรมสรรพากรคือ rd.go.th และหน่วยงานรัฐไม่ส่ง SMS แนบลิงก์เรียกเก็บเงิน'
+          },
+          {
+            q: '2. ก่อนกรอกรหัส OTP เพื่อชำระเงินออนไลน์ทุกครั้ง ควรตรวจสอบสิ่งใดในข้อความ OTP?',
+            choices: ['ตรวจสอบชื่อร้านค้าและจำนวนเงินว่าตรงกับที่เราทำรายการหรือไม่', 'ดูเฉพาะตัวเลข 6 หลักแล้วรีบกรอกทันที', 'ไม่ต้องอ่านข้อความใดๆ'],
+            ans: 0,
+            exp: 'ข้อความ OTP จะระบุชื่อร้านค้าและยอดเงินจริง หากนายเอกอ่านให้ละเอียดจะเห็นว่าเป็นยอด 50,000 บาท ไม่ใช่ 500 บาท'
+          }
+        ]
+      }
+    };
+
+    // คำถามแบบทดสอบหลัก 5 ข้อ (หน้า 6)
+    const MAIN_QUIZ_QUESTIONS = [
       {
         dim: 'กฎหมายดิจิทัล',
         q: 'พ.ร.ก. มาตรการป้องกันและปราบปรามอาชญากรรมทางเทคโนโลยี พ.ศ. 2566 ออกมาเพื่อจัดการปัญหาใดเป็นหลัก?',
@@ -892,145 +1158,455 @@
       }
     ];
 
-    // สถานะของแบบทดสอบ
-    let selectedAnswers = {};
-    let quizSubmitted = false;
+    // สถานะคำตอบของแบบทดสอบ
+    let mainQuizAnswers = {};
+    let mainQuizSubmitted = false;
+    let pretestAnswers = {};
+    let pretestSubmitted = false;
+    const topicQuizState = {};
 
-    // ฟังก์ชันสลับหน้าและอัปเดต URL Hash (#home, #law, ...)
+    // ==================== 1. ระบบสลับหน้า (Navigation & URL Hash) ====================
     function navigateTo(pageId, updateHash = true) {
-      const targetPage = VALID_PAGES.includes(pageId) ? pageId : 'home';
+      if (!VALID_PAGES.includes(pageId)) pageId = 'home';
 
-      // ซ่อนทุกหน้าแล้วแสดงเฉพาะหน้าที่เลือก
       document.querySelectorAll('.page-section').forEach((sec) => {
-        sec.classList.remove('active');
+        sec.classList.add('hidden');
       });
-      const activeSection = document.getElementById('page-' + targetPage);
-      if (activeSection) {
-        activeSection.classList.add('active');
-      }
 
-      // อัปเดตสไตล์ปุ่มเมนู Desktop
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.remove('hidden');
+
+      // อัปเดตสีปุ่มเมนูที่กำลังเปิดอยู่
       document.querySelectorAll('.nav-link').forEach((btn) => {
-        if (btn.dataset.page === targetPage) {
-          btn.className = 'nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-bold bg-gradient-to-r from-amber-300 to-amber-400 text-[#071226] shadow-md transition-all cursor-pointer';
+        const isActive = btn.getAttribute('data-page') === pageId;
+        if (isActive) {
+          btn.classList.add('bg-gradient-to-r', 'from-amber-300', 'to-amber-500', 'text-[#0a1931]', 'font-bold');
+          btn.classList.remove('text-blue-100', 'hover:bg-white/10');
         } else {
-          btn.className = 'nav-link px-3 py-2 rounded-xl text-xs xl:text-sm font-semibold text-blue-100 hover:text-amber-300 hover:bg-white/10 transition-all cursor-pointer';
+          btn.classList.remove('bg-gradient-to-r', 'from-amber-300', 'to-amber-500', 'text-[#0a1931]', 'font-bold');
+          btn.classList.add('text-blue-100', 'hover:bg-white/10');
         }
       });
 
-      // อัปเดตสไตล์ปุ่มเมนู Mobile
-      document.querySelectorAll('.mobile-nav-link').forEach((btn) => {
-        if (btn.dataset.page === targetPage) {
-          btn.className = 'mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-[#071226] transition-all cursor-pointer' + (btn.dataset.page === 'references' ? ' sm:col-span-2' : '');
-        } else {
-          btn.className = 'mobile-nav-link text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-blue-100 hover:bg-white/10 transition-all cursor-pointer' + (btn.dataset.page === 'references' ? ' sm:col-span-2' : '');
-        }
-      });
+      // ปิดเมนูมือถืออัตโนมัติ
+      const mobileNav = document.getElementById('mobile-nav');
+      if (mobileNav) mobileNav.classList.add('hidden');
 
-      // ปิดเมนูมือถืออัตโนมัติเมื่อเลือกหน้า
-      closeMobileMenu();
-
-      // อัปเดต URL Hash เพื่อให้แต่ละหน้ามีเส้นทางของตนเอง
       if (updateHash) {
         try {
-          if (window.location.hash !== '#' + targetPage) {
-            window.location.hash = targetPage;
-          }
-        } catch (err) {
-          // ข้ามหากสภาพแวดล้อมจำกัดการเปลี่ยน hash
-        }
+          window.location.hash = pageId;
+        } catch (err) {}
       }
-
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // เปิด/ปิดเมนูมือถือ
     function toggleMobileMenu() {
       const mobileNav = document.getElementById('mobile-nav');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-      const isHidden = mobileNav.classList.contains('hidden');
+      if (mobileNav) mobileNav.classList.toggle('hidden');
+    }
 
-      if (isHidden) {
-        mobileNav.classList.remove('hidden');
-        iconOpen.classList.add('hidden');
-        iconClose.classList.remove('hidden');
-      } else {
-        closeMobileMenu();
+    // ==================== 2. โหมดมืด / โหมดสว่าง ====================
+    function updateThemeIcons(isDark) {
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+      if (moon && sun) {
+        if (isDark) {
+          moon.classList.add('hidden');
+          sun.classList.remove('hidden');
+        } else {
+          moon.classList.remove('hidden');
+          sun.classList.add('hidden');
+        }
       }
     }
 
-    function closeMobileMenu() {
-      const mobileNav = document.getElementById('mobile-nav');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
-      if (mobileNav) mobileNav.classList.add('hidden');
-      if (iconOpen) iconOpen.classList.remove('hidden');
-      if (iconClose) iconClose.classList.add('hidden');
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('dark-mode');
+      updateThemeIcons(isDark);
+      try {
+        localStorage.setItem('aegis_theme', isDark ? 'dark' : 'light');
+      } catch (err) {}
     }
 
-    // สร้างรายการคำถามแบบทดสอบ 5 ข้อ
-    function renderQuiz() {
-      const listEl = document.getElementById('quiz-questions-list');
-      if (!listEl) return;
+    // ==================== 3. โหมดขยายตัวหนังสือ ====================
+    function applyFontSize(levelIndex) {
+      const cfg = FONT_LEVELS[levelIndex] || FONT_LEVELS[0];
+      document.documentElement.style.fontSize = cfg.size;
+      const btn = document.getElementById('font-toggle-btn');
+      if (btn) btn.textContent = cfg.label;
+    }
 
-      listEl.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
-        const userChoice = selectedAnswers[qIdx];
-        const isCorrect = userChoice === item.ans;
+    function cycleFontSize() {
+      currentFontLevel = (currentFontLevel + 1) % FONT_LEVELS.length;
+      applyFontSize(currentFontLevel);
+      try {
+        localStorage.setItem('aegis_font_level', String(currentFontLevel));
+      } catch (err) {}
+    }
 
-        const statusBadge = quizSubmitted
-          ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${
-              isCorrect ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'
-            }">${isCorrect ? '✓ ตอบถูกต้อง' : '✕ ยังไม่ถูกต้อง'}</span>`
-          : '';
+    // ==================== 4. โหมดค้นหา (Search Modal) ====================
+    function openSearchModal() {
+      const modal = document.getElementById('search-modal');
+      const input = document.getElementById('search-input');
+      if (modal) modal.classList.remove('hidden');
+      performSearch(input ? input.value : '');
+      if (input) setTimeout(() => input.focus(), 50);
+    }
 
-        const choicesHtml = item.choices
-          .map((choiceText, cIdx) => {
-            const isSelected = userChoice === cIdx;
-            let stateClass = 'border-slate-200 bg-slate-50/80 text-slate-700 hover:border-blue-600 hover:bg-white';
-            let mark = '';
+    function closeSearchModal() {
+      const modal = document.getElementById('search-modal');
+      if (modal) modal.classList.add('hidden');
+    }
 
-            if (!quizSubmitted && isSelected) {
-              stateClass = 'selected';
-            } else if (quizSubmitted) {
-              if (cIdx === item.ans) {
-                stateClass = 'correct';
-                mark = '<span class="text-emerald-600 font-bold shrink-0">✓</span>';
-              } else if (isSelected && cIdx !== item.ans) {
-                stateClass = 'wrong';
-                mark = '<span class="text-rose-600 font-bold shrink-0">✕</span>';
-              } else {
-                stateClass = 'border-slate-100 bg-slate-50 text-slate-400';
-              }
-            }
+    function performSearch(query) {
+      const container = document.getElementById('search-results');
+      if (!container) return;
 
-            return `
-              <button type="button"
-                onclick="selectQuizOption(${qIdx}, ${cIdx})"
-                ${quizSubmitted ? 'disabled' : ''}
-                class="quiz-choice w-full text-left px-4 py-3 rounded-xl border text-sm flex items-center justify-between gap-3 ${stateClass} ${quizSubmitted ? 'cursor-default' : 'cursor-pointer'}">
-                <span><strong class="mr-2 text-[#163a70]">${String.fromCharCode(65 + cIdx)}.</strong>${choiceText}</span>
-                ${mark}
-              </button>
-            `;
-          })
-          .join('');
+      const q = (query || '').trim().toLowerCase();
+      const matches = SEARCH_INDEX.filter((item) => {
+        if (!q) return true;
+        return (
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q)
+        );
+      });
 
-        const expHtml = quizSubmitted
-          ? `<div class="p-4 rounded-xl bg-blue-50/90 border border-blue-200 text-xs md:text-sm text-slate-700 leading-relaxed">
-              <strong class="text-[#0a1931]">คำอธิบายเฉลย: </strong>${item.exp}
-             </div>`
+      if (matches.length === 0) {
+        container.innerHTML = '<div class="text-center py-6 text-sm text-subtle text-slate-500">ไม่พบเนื้อหาที่ตรงกับคำค้นหา ลองพิมพ์คำอื่น เช่น บัญชีม้า, 2FA, สรรพากร</div>';
+        return;
+      }
+
+      container.innerHTML = matches.map((item) => `
+        <button type="button" onclick="jumpFromSearch('${item.page}')" class="surface-soft w-full text-left p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-amber-400 transition-all cursor-pointer flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm text-ink text-[#0a1931]">${item.title}</div>
+            <div class="text-xs text-muted text-slate-600 mt-0.5">${item.desc}</div>
+          </div>
+          <span class="text-xs font-bold text-amber-600 shrink-0">ไปที่หน้า →</span>
+        </button>
+      `).join('');
+    }
+
+    function jumpFromSearch(pageId) {
+      closeSearchModal();
+      navigateTo(pageId);
+    }
+
+    // ==================== 5. แบบทดสอบก่อนเรียน 5 ข้อ (Pre-test) ====================
+    function openPretestModal() {
+      const modal = document.getElementById('pretest-modal');
+      if (modal) modal.classList.remove('hidden');
+      renderPretest();
+    }
+
+    function closePretestModal() {
+      const modal = document.getElementById('pretest-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function skipPretestToLesson() {
+      closePretestModal();
+      navigateTo('law');
+    }
+
+    function selectPretestAnswer(qIdx, cIdx) {
+      if (pretestSubmitted) return;
+      pretestAnswers[qIdx] = cIdx;
+      renderPretest();
+    }
+
+    function submitPretest() {
+      if (Object.keys(pretestAnswers).length < PRETEST_QUESTIONS.length) {
+        const warn = document.getElementById('pretest-warning');
+        if (warn) {
+          warn.textContent = 'กรุณาตอบแบบทดสอบก่อนเรียนให้ครบทั้ง 5 ข้อ หรือกดข้ามไปบทเรียนครับ';
+          warn.classList.remove('hidden');
+        }
+        return;
+      }
+      pretestSubmitted = true;
+      renderPretest();
+      const body = document.getElementById('pretest-body');
+      if (body) body.scrollTop = 0;
+    }
+
+    function resetPretest() {
+      pretestAnswers = {};
+      pretestSubmitted = false;
+      renderPretest();
+    }
+
+    function renderPretest() {
+      const body = document.getElementById('pretest-body');
+      const actions = document.getElementById('pretest-action-btns');
+      if (!body || !actions) return;
+
+      let score = 0;
+      PRETEST_QUESTIONS.forEach((q, idx) => {
+        if (pretestAnswers[idx] === q.ans) score += 1;
+      });
+
+      let html = '';
+      if (pretestSubmitted) {
+        html += `
+          <div class="rounded-2xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] p-5 text-white border border-amber-400/50">
+            <div class="text-xs font-bold text-amber-300 uppercase">ผลคะแนนก่อนเรียน (Pre-test Score)</div>
+            <div class="text-2xl sm:text-3xl font-extrabold mt-1">คุณได้ <span class="text-amber-300">${score}</span> / ${PRETEST_QUESTIONS.length} คะแนน</div>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">เยี่ยมมาก! ไปศึกษาเนื้อหาเชิงลึกในบทเรียนเพื่อเพิ่มภูมิคุ้มกันให้เต็มร้อยกันเลยครับ</p>
+          </div>
+        `;
+      } else {
+        html += `<div id="pretest-warning" class="hidden text-xs sm:text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-4 py-2.5 rounded-xl"></div>`;
+      }
+
+      html += PRETEST_QUESTIONS.map((q, qIdx) => {
+        const chosen = pretestAnswers[qIdx];
+        const choicesHtml = q.choices.map((ch, cIdx) => {
+          let cls = 'quiz-option w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ';
+          if (!pretestSubmitted) {
+            cls += chosen === cIdx
+              ? 'selected-option border-[#163a70] bg-blue-50 text-[#0a1931] font-semibold ring-2 ring-amber-400/50 cursor-pointer'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-500 cursor-pointer';
+          } else {
+            if (cIdx === q.ans) cls += 'correct-option border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (chosen === cIdx) cls += 'wrong-option border-rose-400 bg-rose-50 text-rose-900';
+            else cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          }
+          return `<button type="button" ${pretestSubmitted ? 'disabled' : ''} onclick="selectPretestAnswer(${qIdx}, ${cIdx})" class="${cls}">${ch}</button>`;
+        }).join('');
+
+        const expHtml = pretestSubmitted
+          ? `<div class="surface-soft mt-2.5 p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-muted text-slate-700"><strong>เฉลย:</strong> ${q.exp}</div>`
           : '';
 
         return `
-          <div class="cyber-card rounded-2xl p-6 space-y-4">
+          <div class="surface-soft p-4 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-sm text-ink text-[#0a1931]">${q.q}</div>
+            <div class="space-y-2">${choicesHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      body.innerHTML = html;
+
+      if (pretestSubmitted) {
+        actions.innerHTML = `
+          <button type="button" onclick="resetPretest()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-ink text-slate-700 hover:border-amber-400 cursor-pointer">ทำใหม่</button>
+          <button type="button" onclick="skipPretestToLesson()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 text-[#0a1931] font-extrabold text-xs sm:text-sm shadow-md cursor-pointer">เข้าสู่บทเรียนที่ 1 →</button>
+        `;
+      } else {
+        actions.innerHTML = `
+          <button type="button" onclick="submitPretest()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-extrabold text-xs sm:text-sm border border-amber-400/50 shadow-md cursor-pointer">ตรวจคะแนนก่อนเรียน</button>
+        `;
+      }
+    }
+
+    // ==================== 6. แบบทดสอบท้ายทุกหัวข้อ (Topic Quizzes) ====================
+    function renderAllTopicQuizzes() {
+      Object.keys(TOPIC_QUIZZES).forEach((topicKey) => {
+        if (!topicQuizState[topicKey]) {
+          topicQuizState[topicKey] = { answers: {}, submitted: false };
+        }
+        renderTopicQuiz(topicKey);
+      });
+    }
+
+    function selectTopicAnswer(topicKey, qIdx, cIdx) {
+      const state = topicQuizState[topicKey];
+      if (!state || state.submitted) return;
+      state.answers[qIdx] = cIdx;
+      renderTopicQuiz(topicKey);
+    }
+
+    function submitTopicQuiz(topicKey) {
+      const quiz = TOPIC_QUIZZES[topicKey];
+      const state = topicQuizState[topicKey];
+      if (!quiz || !state) return;
+
+      if (Object.keys(state.answers).length < quiz.questions.length) {
+        const warn = document.getElementById('topic-warn-' + topicKey);
+        if (warn) {
+          warn.textContent = 'กรุณาเลือกคำตอบให้ครบทุกข้อก่อนตรวจคำตอบครับ';
+          warn.classList.remove('hidden');
+        }
+        return;
+      }
+      state.submitted = true;
+      renderTopicQuiz(topicKey);
+    }
+
+    function resetTopicQuiz(topicKey) {
+      topicQuizState[topicKey] = { answers: {}, submitted: false };
+      renderTopicQuiz(topicKey);
+    }
+
+    function renderTopicQuiz(topicKey) {
+      const el = document.getElementById('topic-quiz-' + topicKey);
+      const quiz = TOPIC_QUIZZES[topicKey];
+      const state = topicQuizState[topicKey];
+      if (!el || !quiz || !state) return;
+
+      let score = 0;
+      quiz.questions.forEach((q, idx) => {
+        if (state.answers[idx] === q.ans) score += 1;
+      });
+
+      const itemsHtml = quiz.questions.map((q, qIdx) => {
+        const chosen = state.answers[qIdx];
+        const choicesHtml = q.choices.map((ch, cIdx) => {
+          let cls = 'quiz-option w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all ';
+          if (!state.submitted) {
+            cls += chosen === cIdx
+              ? 'selected-option border-[#163a70] bg-blue-50 text-[#0a1931] font-semibold ring-2 ring-amber-400/50 cursor-pointer'
+              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-500 cursor-pointer';
+          } else {
+            if (cIdx === q.ans) cls += 'correct-option border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (chosen === cIdx) cls += 'wrong-option border-rose-400 bg-rose-50 text-rose-900';
+            else cls += 'border-slate-200 bg-slate-50 text-slate-400';
+          }
+          return `<button type="button" ${state.submitted ? 'disabled' : ''} onclick="selectTopicAnswer('${topicKey}', ${qIdx}, ${cIdx})" class="${cls}">${ch}</button>`;
+        }).join('');
+
+        const expHtml = state.submitted
+          ? `<div class="surface-soft mt-2 p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-muted text-slate-700"><strong>คำอธิบาย:</strong> ${q.exp}</div>`
+          : '';
+
+        return `
+          <div class="space-y-2">
+            <div class="font-bold text-sm text-ink text-[#0a1931]">${q.q}</div>
+            <div class="space-y-1.5">${choicesHtml}</div>
+            ${expHtml}
+          </div>
+        `;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-amber-300/80 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blue-100 dark-divider pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Topic Check</span>
+              <h3 class="text-base sm:text-lg font-extrabold text-ink text-[#0a1931]">${quiz.title}</h3>
+            </div>
+            ${state.submitted ? `<span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-extrabold">ได้ ${score} / ${quiz.questions.length} คะแนน</span>` : ''}
+          </div>
+          <div class="space-y-5">${itemsHtml}</div>
+          <div id="topic-warn-${topicKey}" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-3.5 py-2 rounded-xl"></div>
+          <div class="flex justify-end">
+            ${state.submitted
+              ? `<button type="button" onclick="resetTopicQuiz('${topicKey}')" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#0a1931] font-bold text-xs sm:text-sm cursor-pointer">ทำแบบทดสอบท้ายบทอีกครั้ง</button>`
+              : `<button type="button" onclick="submitTopicQuiz('${topicKey}')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0a1931] to-[#1e40af] text-amber-300 font-bold text-xs sm:text-sm border border-amber-400/50 cursor-pointer">ตรวจคำตอบท้ายบท</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 7. แบบทดสอบหลัก 5 ข้อ (หน้า 6) ====================
+    function selectMainAnswer(qIdx, cIdx) {
+      if (mainQuizSubmitted) return;
+      mainQuizAnswers[qIdx] = cIdx;
+      const warn = document.getElementById('quiz-warning');
+      if (warn) warn.classList.add('hidden');
+      renderQuiz();
+    }
+
+    function submitMainQuiz() {
+      if (Object.keys(mainQuizAnswers).length < MAIN_QUIZ_QUESTIONS.length) {
+        const warn = document.getElementById('quiz-warning');
+        if (warn) {
+          warn.textContent = 'กรุณาตอบคำถามให้ครบทั้ง 5 ข้อก่อนกดส่งคำตอบครับ';
+          warn.classList.remove('hidden');
+        }
+        return;
+      }
+      mainQuizSubmitted = true;
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetMainQuiz() {
+      mainQuizAnswers = {};
+      mainQuizSubmitted = false;
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const banner = document.getElementById('quiz-result-banner');
+      const actions = document.getElementById('quiz-actions');
+      if (!container || !banner || !actions) return;
+
+      let score = 0;
+      MAIN_QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (mainQuizAnswers[idx] === q.ans) score += 1;
+      });
+
+      if (mainQuizSubmitted) {
+        const msg = score >= 4
+          ? 'ยอดเยี่ยม! คุณมีภูมิคุ้มกันภัยคุกคามทางไซเบอร์ในระดับสูงมาก'
+          : score >= 3
+          ? 'ทำได้ดี! แนะนำให้ทบทวนคำอธิบายเฉลยในข้อที่พลาดเพิ่มเติม'
+          : 'ควรทบทวนเนื้อหากฎหมาย จริยธรรม และความปลอดภัยอีกครั้งเพื่อลดความเสี่ยง';
+
+        banner.innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Assessment Result</span>
+              <h2 class="text-3xl font-extrabold mt-1">ได้คะแนน <span class="text-amber-300">${score}</span> / ${MAIN_QUIZ_QUESTIONS.length} คะแนน</h2>
+              <p class="text-sm text-blue-100 mt-1.5">${msg}</p>
+            </div>
+            <button type="button" onclick="resetMainQuiz()" class="px-5 py-3 bg-gradient-to-r from-amber-300 to-amber-500 text-[#0a1931] font-extrabold text-sm rounded-xl shadow-md cursor-pointer shrink-0">
+              ทำแบบทดสอบอีกครั้ง
+            </button>
+          </div>
+        `;
+        banner.classList.remove('hidden');
+        actions.classList.add('hidden');
+
+        const homeScore = document.getElementById('home-score-status');
+        if (homeScore) {
+          homeScore.textContent = `คะแนนทดสอบล่าสุดของคุณ: ${score}/${MAIN_QUIZ_QUESTIONS.length} คะแนน · สายด่วน AOC 1441`;
+        }
+      } else {
+        banner.classList.add('hidden');
+        actions.classList.remove('hidden');
+      }
+
+      container.innerHTML = MAIN_QUIZ_QUESTIONS.map((q, qIdx) => {
+        const chosen = mainQuizAnswers[qIdx];
+        const isCorrect = chosen === q.ans;
+        const statusBadge = mainQuizSubmitted
+          ? `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isCorrect ? '✓ ตอบถูกต้อง' : '✕ ยังไม่ถูกต้อง'}</span>`
+          : '';
+
+        const choicesHtml = q.choices.map((choice, cIdx) => {
+          let cls = 'quiz-option w-full text-left px-4 py-3 rounded-xl border text-sm transition-all flex items-center justify-between gap-3 ';
+          if (!mainQuizSubmitted) {
+            cls += chosen === cIdx
+              ? 'selected-option border-[#163a70] bg-blue-50 text-[#0a1931] font-semibold ring-2 ring-amber-400/50 cursor-pointer'
+              : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-blue-600 hover:bg-white cursor-pointer';
+          } else {
+            if (cIdx === q.ans) cls += 'correct-option border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold';
+            else if (chosen === cIdx) cls += 'wrong-option border-rose-400 bg-rose-50 text-rose-900';
+            else cls += 'border-slate-100 bg-slate-50 text-slate-400';
+          }
+          const letter = String.fromCharCode(65 + cIdx);
+          return `<button type="button" ${mainQuizSubmitted ? 'disabled' : ''} onclick="selectMainAnswer(${qIdx}, ${cIdx})" class="${cls}"><span><strong class="mr-2">${letter}.</strong>${choice}</span></button>`;
+        }).join('');
+
+        const expHtml = mainQuizSubmitted
+          ? `<div class="surface-soft p-4 rounded-xl bg-blue-50/80 border border-blue-200 text-xs sm:text-sm text-muted text-slate-700 leading-relaxed"><strong class="text-ink text-[#0a1931]">คำอธิบายเฉลย: </strong>${q.exp}</div>`
+          : '';
+
+        return `
+          <div class="cyber-card bg-white/95 rounded-2xl p-6 border border-blue-100 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-[#0a1931] bg-amber-100 border border-amber-300/70 px-3 py-1 rounded-full">
-                ข้อที่ ${qIdx + 1} · ${item.dim}
-              </span>
+              <span class="text-xs font-bold text-[#0a1931] bg-amber-100 border border-amber-300/70 px-3 py-1 rounded-full">ข้อที่ ${qIdx + 1} · ${q.dim}</span>
               ${statusBadge}
             </div>
-            <h3 class="text-base font-bold text-[#0a1931] leading-relaxed">${item.q}</h3>
+            <h3 class="text-base font-bold text-ink text-[#0a1931] leading-relaxed">${q.q}</h3>
             <div class="space-y-2.5">${choicesHtml}</div>
             ${expHtml}
           </div>
@@ -1038,84 +1614,37 @@
       }).join('');
     }
 
-    // เลือกคำตอบในแต่ละข้อ
-    function selectQuizOption(qIdx, cIdx) {
-      if (quizSubmitted) return;
-      selectedAnswers[qIdx] = cIdx;
-      const warn = document.getElementById('quiz-warning');
-      if (warn) warn.classList.add('hidden');
-      renderQuiz();
+    // ==================== 8. อัปโหลดรูปประจำตัวผู้จัดทำ (กรณีคลิกปุ่มกล้อง) ====================
+    function handleCreatorPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('creator-avatar-img');
+      const fallback = document.getElementById('creator-avatar-fallback');
+      if (img && fallback) {
+        const objectUrl = URL.createObjectURL(file);
+        img.src = objectUrl;
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      }
     }
 
-    // ส่งคำตอบและคำนวณคะแนน
-    function submitQuiz() {
-      const warn = document.getElementById('quiz-warning');
-      if (Object.keys(selectedAnswers).length < QUIZ_QUESTIONS.length) {
-        if (warn) warn.classList.remove('hidden');
-        return;
-      }
-
-      quizSubmitted = true;
-      let score = 0;
-      QUIZ_QUESTIONS.forEach((item, idx) => {
-        if (selectedAnswers[idx] === item.ans) score += 1;
-      });
-
-      // แสดงผลคะแนน
-      const banner = document.getElementById('quiz-result-banner');
-      const scoreEl = document.getElementById('quiz-score-num');
-      const feedbackEl = document.getElementById('quiz-score-feedback');
-      const submitArea = document.getElementById('quiz-submit-area');
-      const homeStatus = document.getElementById('home-quiz-status');
-
-      if (scoreEl) scoreEl.textContent = String(score);
-      if (feedbackEl) {
-        feedbackEl.textContent =
-          score >= 4
-            ? 'ยอดเยี่ยม! คุณมีภูมิคุ้มกันภัยคุกคามทางไซเบอร์ในระดับสูงมาก'
-            : score >= 3
-            ? 'ทำได้ดี! แนะนำให้ทบทวนคำอธิบายเฉลยในข้อที่พลาดเพิ่มเติม'
-            : 'ควรทบทวนเนื้อหากฎหมาย จริยธรรม และความปลอดภัยอีกครั้งเพื่อลดความเสี่ยง';
-      }
-      if (homeStatus) {
-        homeStatus.textContent = 'คะแนนทดสอบล่าสุดของคุณ: ' + score + '/5 คะแนน (สายด่วน AOC 1441)';
-      }
-
-      if (banner) banner.classList.remove('hidden');
-      if (submitArea) submitArea.classList.add('hidden');
-
-      renderQuiz();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    // รีเซ็ตแบบทดสอบเพื่อทำใหม่
-    function resetQuiz() {
-      selectedAnswers = {};
-      quizSubmitted = false;
-      const banner = document.getElementById('quiz-result-banner');
-      const submitArea = document.getElementById('quiz-submit-area');
-      const warn = document.getElementById('quiz-warning');
-      if (banner) banner.classList.add('hidden');
-      if (submitArea) submitArea.classList.remove('hidden');
-      if (warn) warn.classList.add('hidden');
-      renderQuiz();
-    }
-
-    // ซิงก์หน้าเว็บเมื่อกดปุ่มย้อนกลับ/ไปข้างหน้าของเบราว์เซอร์
-    window.addEventListener('hashchange', () => {
+    // ==================== 9. เริ่มต้นการทำงานของเว็บไซต์ ====================
+    function initApp() {
       try {
-        const hash = window.location.hash.replace('#', '');
-        if (VALID_PAGES.includes(hash)) {
-          navigateTo(hash, false);
+        if (localStorage.getItem('aegis_theme') === 'dark') {
+          document.body.classList.add('dark-mode');
+          updateThemeIcons(true);
         }
-      } catch (err) {
-        // ข้ามหากเข้าถึง hash ไม่ได้
-      }
-    });
+        const savedFont = parseInt(localStorage.getItem('aegis_font_level') || '0', 10);
+        if (!Number.isNaN(savedFont) && savedFont >= 0 && savedFont < FONT_LEVELS.length) {
+          currentFontLevel = savedFont;
+          applyFontSize(currentFontLevel);
+        }
+      } catch (err) {}
 
-    // เริ่มต้นการทำงานเมื่อโหลดหน้าเว็บเสร็จ
-    document.addEventListener('DOMContentLoaded', () => {
       renderQuiz();
+      renderAllTopicQuizzes();
+
       let initialPage = 'home';
       try {
         const hash = window.location.hash.replace('#', '');
@@ -1124,7 +1653,20 @@
         initialPage = 'home';
       }
       navigateTo(initialPage, false);
-    });
+
+      window.addEventListener('hashchange', () => {
+        try {
+          const hash = window.location.hash.replace('#', '');
+          if (VALID_PAGES.includes(hash)) navigateTo(hash, false);
+        } catch (err) {}
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
